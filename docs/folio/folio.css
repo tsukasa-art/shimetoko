@@ -819,3 +819,209 @@ body:has(dialog[open]) {
     font-size: 1.2rem;
   }
 }
+/* 2名までは直接切替。3名からは同じ幅に前後ボタンを置く。 */
+.index {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  align-items: center;
+  max-width: 24rem;
+  container-type: inline-size;
+}
+.index > button {
+  font: 400 1.8rem/1 Arial;
+  min-width: 44px;
+}
+.index > button:disabled {
+  opacity: 0.45;
+}
+.bar {
+  gap: 0.35rem;
+  align-items: center;
+  justify-content: space-between;
+}
+#people {
+  min-width: 0;
+  flex-wrap: nowrap;
+  flex: 1;
+}
+#people.compact [aria-pressed="false"] {
+  display: none;
+}
+#people button {
+  flex: 1;
+  white-space: nowrap;
+  min-width: 0;
+  padding-inline: 0.1em;
+}
+@container (max-width:11rem) {
+  #people button {
+    font-size: 0.85rem;
+  }
+}
+@container (max-width:9.2rem) {
+  #people button {
+    font-size: 0.8rem;
+  }
+}
+#list {
+  margin-left: auto;
+}
+#list span {
+  font: 600 0.88em var(--num);
+  padding: 0.18em 0.45em;
+  background: #dce5db;
+  border-radius: 1em;
+}
+#list,
+#add {
+  flex: none;
+  min-width: 46px;
+  font-size: 0.95rem;
+}
+#list {
+  color: var(--pine);
+  min-height: 44px;
+}
+#empty,
+.entry,
+.find-row,
+#scan {
+  display: flex;
+  align-items: center;
+  gap: 0.55em;
+}
+#empty {
+  justify-content: space-between;
+  background: #f6f1e7;
+  padding: 0 0.7rem;
+  margin-bottom: 0.8rem;
+}
+#remove-empty,
+[data-remove] {
+  color: #913e29;
+  min-width: 48px;
+  text-decoration: underline;
+  text-underline-offset: 0.23em;
+}
+.panel {
+  background: var(--page);
+  border-radius: 14px;
+  padding: 0 1.2rem 1.2rem;
+  width: min(94%, 480px);
+  max-height: 85dvh;
+}
+.panel .between {
+  position: sticky;
+  top: 0;
+  background: var(--page);
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.panel h2 {
+  font-size: 1.3rem;
+}
+.entry {
+  border-bottom: 1px solid var(--line);
+  padding: 0.25rem 0;
+}
+[data-switch] {
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+  text-align: left;
+  flex: 1;
+  padding: 0.65rem;
+  flex-wrap: wrap;
+  border-radius: 6px;
+}
+[data-switch] b {
+  margin-left: auto;
+}
+[data-switch][aria-pressed="true"] {
+  background: #e9f0ea;
+}
+[data-switch][aria-pressed="true"]:before {
+  content: "✓";
+  color: var(--pine);
+}
+#finder {
+  margin-top: 1rem;
+}
+#query {
+  flex: 1;
+  border: 1px solid #869990;
+  background: white;
+  border-radius: 7px;
+  padding: 0.6em;
+  min-height: 46px;
+}
+#scan {
+  color: var(--pine);
+  gap: 0.35rem;
+}
+#results {
+  font-size: 0.92rem;
+  margin-top: 0.6em;
+  color: var(--muted);
+}
+#more,
+#sample {
+  display: block;
+  color: var(--pine);
+  text-decoration: underline;
+  text-underline-offset: 0.3rem;
+  margin: 0.5rem auto;
+}
+#label-image {
+  display: block;
+  width: min(100%, 280px);
+  margin: auto;
+}
+.panel p {
+  margin: 1rem 0;
+  overflow-wrap: anywhere;
+}
+#result {
+  font-weight: 600;
+}
+@media (max-width: 480px) {
+  #list,
+  #add {
+    font-size: 0.9rem;
+  }
+  .bar {
+    gap: 0.3em;
+  }
+  #add {
+    padding-inline: 0.2em;
+  }
+}
+@media (max-width: 360px) {
+  #add span {
+    display: none;
+  }
+  #add {
+    font-size: 1.15rem;
+  }
+}
+
+[data-remove] {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+[data-remove]:enabled:hover {
+  color: #963d23;
+}
+@media (max-width: 420px) {
+  .large #add span {
+    display: none;
+  }
+  .large #add {
+    min-width: 44px;
+    font-size: 1.1rem;
+  }
+  .large #people button {
+    padding: 0;
+  }
+}

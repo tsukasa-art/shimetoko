@@ -89,12 +89,14 @@ function lines(bills, editable) {
     .join("");
 }
 function menu() {
+  const matches = window.folio?.filter(group);
   const q = current().q;
   const includeSelected = $("#menu").hasAttribute("data-include-selected");
   $("#menu").innerHTML = items
     .map(([name, price, type], i) => {
       const popular = [0, 6, 7, 9, 11].includes(i);
       const featured = popular || (includeSelected && q[i]);
+      if (matches && !matches.has(i)) return "";
       if (group ? type !== groups[group] : !featured) return "";
       const n = q[i] || 0,
         product = type === "product";
@@ -168,6 +170,7 @@ function render() {
         "</b></button>",
     )
     .join("");
+  window.folio?.refresh(bills, active);
   $("#undo").disabled = !stack.length;
   $("#undo").textContent = stack.at(-1)?.paid ? "前の会計を取消" : "↶ 元に戻す";
   $("#scope").hidden = filled.length < 2 || !active.sum;
@@ -391,4 +394,5 @@ $("#next").onclick = () => {
   update();
   $("#people [aria-pressed=true]").focus();
 };
+window.folio?.initialize();
 render();

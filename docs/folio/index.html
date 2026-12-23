@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Salon Register ｜ サロンのメニューブック</title>
     <link rel="stylesheet" href="folio.css" />
+    <script defer src="desk.js"></script>
     <script defer src="../atelier/atelier.js"></script>
   </head>
   <body>
@@ -35,12 +36,20 @@
     <main>
       <section class="desk" aria-labelledby="services">
         <div class="bar">
-          <div id="people" role="group" aria-label="入力するお客様"></div>
+          <div class="index">
+            <button id="prev-person" aria-label="前のお客様" hidden>‹</button>
+            <div id="people" role="group" aria-label="入力するお客様"></div>
+            <button id="next-person" aria-label="次のお客様" hidden>›</button>
+          </div>
+          <button id="list" aria-haspopup="dialog">一覧</button>
           <button id="add" aria-label="お客様を追加">
             ＋ <span>追加</span>
           </button>
         </div>
         <div class="book">
+          <div id="empty" hidden>
+            <span></span><button id="remove-empty">削除</button>
+          </div>
           <div class="art">
             <p lang="en">MENU</p>
             <h2 id="services">施術と商品</h2>
@@ -52,7 +61,36 @@
             ><button aria-pressed="false">パーマ</button>
             <button aria-pressed="false">商品</button>
           </nav>
+          <div id="finder" hidden>
+            <div class="find-row">
+              <input
+                id="query"
+                type="search"
+                placeholder="商品名・JANコード"
+                aria-label="商品名・JANコード"
+                autocomplete="off"
+              />
+              <button id="scan" aria-haspopup="dialog">
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 28 24"
+                  width="23"
+                  height="22"
+                  stroke="currentColor"
+                  fill="none"
+                  stroke-width="2"
+                >
+                  <path
+                    d="M1 7V2H7M21 2H27V7M27 17V22H21M7 22H1V17M6 6V18M10 6V18M16 6V18M22 6V18"
+                  />
+                  <path d="M13 6V18M19 6V18" stroke-width="1" /></svg
+                >読取
+              </button>
+            </div>
+            <div id="results" role="status"></div>
+          </div>
           <div id="menu" data-include-selected></div>
+          <button id="more" hidden>さらに表示</button>
           <div class="tools">
             <p class="note" id="note"></p>
             <button id="undo">↶ 元に戻す</button>
@@ -160,6 +198,28 @@
         <p>ご来店ありがとうございました</p>
       </div>
       <button id="back">レジに戻る</button>
+    </dialog>
+    <dialog id="roster" class="panel" aria-labelledby="roster-title">
+      <div class="between">
+        <h2 id="roster-title">お客様一覧</h2>
+        <button data-dismiss>閉じる</button>
+      </div>
+      <div id="entries"></div>
+    </dialog>
+    <dialog id="reader" class="panel" aria-labelledby="reader-title">
+      <div class="between">
+        <h2 id="reader-title">バーコード読取</h2>
+        <button data-dismiss>閉じる</button>
+      </div>
+      <p>
+        商品のバーコードが写った写真を選んでください。画像は端末内で読み取ります。
+      </p>
+      <input id="photo" type="file" accept="image/*" hidden />
+      <button class="action" id="pick">写真を選ぶ</button>
+      <button id="sample">サンプル画像で試す</button>
+      <img id="label-image" alt="読取用のサンプル" hidden />
+      <p id="result" role="status"></p>
+      <button class="action" id="insert" hidden>1点追加</button>
     </dialog>
     <footer>
       <div><span id="count"></span><strong id="mobileTotal"></strong></div>
