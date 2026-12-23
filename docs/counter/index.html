@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Salon Register ｜ 窓辺のレジ</title>
+    <link rel="stylesheet" href="window.css" />
+    <script defer src="counter.js"></script>
+  </head>
+  <body>
+    <main>
+      <section class="desk" aria-labelledby="services">
+        <header>
+          <h1 lang="en">Salon<br />Register</h1>
+          <p>美容室の会計デモ</p>
+        </header>
+        <div class="tools">
+          <h2 id="services">施術と商品</h2>
+          <button id="scale" aria-pressed="false">
+            <span aria-hidden="true">あ</span>文字を大きく
+          </button>
+        </div>
+        <nav aria-label="メニューの絞り込み">
+          <button aria-pressed="true">定番</button
+          ><button aria-pressed="false">カット</button>
+          <button aria-pressed="false">カラー</button
+          ><button aria-pressed="false">パーマ</button>
+          <button aria-pressed="false">商品</button>
+        </nav>
+        <div id="menu"></div>
+        <p class="note" id="note"></p>
+      </section>
+      <div id="host">
+        <section class="ticket" aria-label="ご利用明細">
+          <div class="head">
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 60 60"
+              width="42"
+              height="42"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.5"
+            >
+              <circle cx="15" cy="46" r="7.4" />
+              <circle cx="45" cy="46" r="7.4" />
+              <path
+                d="M20 40L47 6Q49 11 45 16L32 30M40 40L13 6Q11 11 15 16L28 30"
+              />
+              <circle cx="30" cy="28" r="1" />
+            </svg>
+            <h2>ご利用明細</h2>
+            <button id="close">戻る</button>
+          </div>
+          <div id="bill"></div>
+          <div class="between total">
+            <span>合計<span class="tax">（税込）</span></span
+            ><strong id="total"></strong>
+          </div>
+          <form id="pay">
+            <label class="between" for="cash"
+              >お預かり<span class="field"
+                >¥<input
+                  type="text"
+                  inputmode="numeric"
+                  autocomplete="off"
+                  maxlength="9"
+                  placeholder="金額"
+                  id="cash"
+                  aria-describedby="balance" /></span
+            ></label>
+            <div id="quick">
+              <button type="button" data-yen="exact">ちょうど</button
+              ><button type="button" data-yen="10000">1万円</button
+              ><button type="button" data-yen="20000">2万円</button>
+            </div>
+            <div class="between" id="balance">
+              <span id="label">お釣り</span><strong id="value">—</strong>
+            </div>
+            <button class="action" id="confirm">会計を確定</button>
+          </form>
+          <div id="done" hidden>
+            <h2 tabindex="-1">会計が完了しました</h2>
+            <div class="between">お預かり<b id="given"></b></div>
+            <div class="between">お釣り<strong id="returned"></strong></div>
+            <button id="next" class="action">次のお客様へ</button>
+          </div>
+          <p class="fine">デモのため、記録は残りません</p>
+        </section>
+      </div>
+    </main>
+    <dialog aria-label="お会計"></dialog>
+    <footer>
+      <div><span id="count"></span><strong id="mobileTotal"></strong></div>
+      <button class="action" id="open">
+        明細とお会計 <span aria-hidden="true">→</span>
+      </button>
+    </footer>
+    <div class="sr" aria-live="polite" aria-atomic="true" id="notice"></div>
+  </body>
+</html>

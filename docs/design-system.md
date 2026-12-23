@@ -1,6 +1,22 @@
 # Salon Register Demo のUI設計
 
-2026-12-23　設計案 01 ｜ [会計欄の見本](ui/index.html) ・ [会計処理の設計](architecture.md)
+## 2026-12-23　設計案 02 ｜ [窓辺のレジ](counter/index.html)
+
+HPのSalon Register紹介ページから、窓辺のイラスト、深緑の陰影、紙の明細を引き継ぐ。見出しは明朝、操作と金額はゴシック系を使う。文字拡大は125%。選択中の行にはチェックを付け、割引の理由を価格の近くに添える。
+
+ブラウザで直接開き、カット、おしゃれ染め、1万円の順に押す。幅900px以下では下部の「明細とお会計」から支払いに進む。合計9,400円とお釣り600円を確認し、確定後は次の会計へ進める。
+
+一人分の現金会計を試すための独立した見本。publicのメニューと商品を転記し、割引は固定値。保存、複数人会計、実際の決済は対象外。ChromiumとWebKitで幅320、375、390、901、1366pxを確認。実機での片手操作や高齢の利用者による読みやすさは未検証。
+
+HP素材はローカル参照のみ。素材がない場合は深緑の背景と代替書体になる。同じ配置の開発環境ではリポジトリ直下で次を実行すると再現できる。
+
+```sh
+mkdir -p docs/counter/assets.local
+hp=../../tsukasa-art/cloud-tsukasa-art/public
+cp "$hp/images/site/cases/salon-wide.webp" "$hp/fonts/josefin-sans-600-ascii.woff2" "$hp/fonts/OFL-josefin-sans.txt" docs/counter/assets.local/
+```
+
+## 2026-12-23　設計案 01 ｜ [会計欄の見本](ui/index.html) ・ [会計処理の設計](architecture.md)
 
 **誰の会計か、割引でいくら変わったか、今お金をいくら受け渡すか**を、明細から目を離さず確認できるようにする。まず会計の一場面で部品の境界を決める。
 
