@@ -90,10 +90,12 @@ function lines(bills, editable) {
 }
 function menu() {
   const q = current().q;
+  const includeSelected = $("#menu").hasAttribute("data-include-selected");
   $("#menu").innerHTML = items
     .map(([name, price, type], i) => {
-      if (group ? type !== groups[group] : ![0, 6, 7, 9, 11].includes(i))
-        return "";
+      const popular = [0, 6, 7, 9, 11].includes(i);
+      const featured = popular || (includeSelected && q[i]);
+      if (group ? type !== groups[group] : !featured) return "";
       const n = q[i] || 0,
         product = type === "product";
       const stateAttr = product
@@ -134,7 +136,10 @@ function menu() {
     })
     .join("");
   $("#note").textContent =
-    group === 4
+    group === 4 ||
+    (!group &&
+      includeSelected &&
+      items.some((item, i) => item[2] === "product" && q[i]))
       ? "＋で追加、−で1点減らせます。"
       : "選んだ施術はもう一度押すと外せます。";
 }
@@ -179,6 +184,7 @@ function render() {
   $("#count").textContent = target;
   $("#confirm").textContent = target + "の会計を確定";
   $("#notice").textContent = target + " 合計" + total + "円";
+  if ($("#preview")) $("#preview").disabled = !total;
   $("#show").disabled = $("#open").disabled = cash.disabled = !total;
   for (const button of $("#quick").children) {
     const preset = button.dataset.yen;
@@ -253,7 +259,10 @@ $("#menu").onclick = (e) => {
   if (!quote(current()).sum) state.all = false;
   update();
   const row = $('[data-id="' + i + '"]');
-  ((minus && row.nextElementSibling) || row).focus({ preventScroll: true });
+  const focusTarget = row
+    ? (minus && row.nextElementSibling) || row
+    : $("nav [aria-pressed=true]");
+  focusTarget.focus({ preventScroll: true });
 };
 Array.from($("nav").children).forEach(
   (b, j) =>
@@ -342,6 +351,7 @@ $("#show").onclick = () => {
   guest.showModal();
   guest.scrollTop = 0;
 };
+if ($("#preview")) $("#preview").onclick = $("#show").onclick;
 $("#back").onclick = () => guest.close();
 function complete(done) {
   $("#done").hidden = !done;
