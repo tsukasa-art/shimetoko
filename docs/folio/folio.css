@@ -66,8 +66,10 @@ button {
   border: 0;
   padding: 0;
   min-height: 46px;
+  min-width: 44px;
   cursor: pointer;
   touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
   font-weight: 600;
 }
 button:disabled {
@@ -540,6 +542,7 @@ dialog::backdrop {
 body:has(dialog[open]) {
   overflow: hidden;
 }
+/* お客様には支払額を先に見せ、長い明細だけをスクロールさせる。 */
 #guest::backdrop {
   background: #123e37;
 }
@@ -548,55 +551,106 @@ body:has(dialog[open]) {
   color: var(--ink);
   width: 550px;
   background: #123e37;
+  scroll-padding-bottom: 4rem;
 }
 .paper {
-  background: linear-gradient(130deg, #fffdf4, #fffefb 60%, #f6f3e8);
-  margin: 1rem;
-  padding: 2.2rem 8%;
-  outline: 1px solid #bd995f;
-  outline-offset: -9px;
+  position: relative;
+  margin: 1rem 1rem 0.65rem;
+  padding: 1.7rem 7% 1.45rem;
+  background: linear-gradient(125deg, #fffdf3, #fffefa 55%, #faf6e9);
+  border-top: 4px solid #c6a268;
+}
+.paper::after {
+  position: absolute;
+  content: "";
+  inset: 100% 0 auto;
+  height: 7px;
+  background:
+    linear-gradient(135deg, #fcf9f1 50%, transparent 51%) 0 0/14px 100%,
+    linear-gradient(225deg, #fcf9f1 50%, transparent 51%) 0 0/14px 100%;
 }
 .crest {
-  font-size: 1.6rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.36em;
+  font-size: 1.45rem;
 }
-.paper svg {
-  margin: 1.15rem auto 0.5rem;
+.crest svg {
   color: var(--gold);
+  width: 1.3em;
+  height: 1.3em;
+  margin-top: -0.2em;
 }
 #title {
   outline: none;
-  font-size: 1.55rem;
+  margin: 1.35rem 0 0.35rem;
+  font-size: 1.18rem;
   letter-spacing: 0.15em;
 }
+.sum {
+  justify-content: center;
+  align-items: baseline;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+.sum span {
+  font-size: 0.93rem;
+  color: var(--muted);
+}
+.sum strong {
+  font-size: clamp(2.55rem, 12vw, 3.65rem);
+  font-weight: 700;
+}
 #detail {
+  position: relative;
   text-align: left;
-  margin: 1.5rem 0;
-  border-block: 1px solid #b5b9a9;
-  padding: 0.75rem 0;
+  margin: 1.25rem 0;
+  border-top: 1px solid #b9a47f;
+  border-bottom: 1px dashed #a3af9f;
+  padding: 0.8rem 0 1rem;
+}
+#detail::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -0.24rem;
+  width: 0.43rem;
+  height: 0.43rem;
+  transform: rotate(45deg);
+  background: #a67b42;
+  box-shadow: 0 0 0 4px #fffefa;
 }
 #detail .line {
-  font-size: 1.25rem;
+  font-size: 1.22rem;
+  font-weight: 500;
+}
+#detail .line span {
+  line-break: strict;
+  overflow-wrap: anywhere;
 }
 #detail .reason {
   font-size: 1rem;
 }
-.sum {
-  flex-direction: column;
-  font-weight: 600;
-  gap: 0.4rem;
-}
-.sum strong {
-  font-size: clamp(2.5rem, 12vw, 3.8rem);
+#detail .sub {
+  font-size: 1rem;
 }
 .paper p {
-  margin-top: 1.5rem;
-  font: 600 1rem/1.5 var(--serif);
+  font: 600 1rem/1.7 var(--serif);
+  text-wrap: balance;
 }
 #back {
+  position: sticky;
+  bottom: 0;
+  width: 100%;
+  background: #123e37;
   color: white;
-  margin-bottom: 0.6rem;
-  text-decoration: underline;
-  text-underline-offset: 0.4em;
+  padding: 0.5rem 0 calc(0.7rem + env(safe-area-inset-bottom));
+  font-size: 1rem;
+}
+#back span {
+  font: 1.5em/1 Arial;
+  vertical-align: -0.05em;
 }
 @media (hover: hover) {
   button:enabled:hover {
@@ -743,7 +797,8 @@ body:has(dialog[open]) {
     margin-top: 0.9rem;
   }
   .paper {
-    margin: 0.6rem;
+    margin: 0.6rem 0.6rem 0.65rem;
+    padding: 1.35rem 6% 1.1rem;
   }
 }
 @media (max-width: 420px) {
@@ -774,8 +829,13 @@ body:has(dialog[open]) {
   .large #preview {
     flex-direction: row;
   }
-  .large #people button {
-    padding: 0 0.55em;
+
+  .large .choice > button:first-child {
+    min-height: 3rem;
+    padding-block: 0.35em;
+  }
+  .large .tools {
+    margin-top: 0.25rem;
   }
   .large .summary {
     padding: 0.6rem;
@@ -851,7 +911,7 @@ body:has(dialog[open]) {
 #people button {
   flex: 1;
   white-space: nowrap;
-  min-width: 0;
+  min-width: 44px;
   padding-inline: 0.1em;
 }
 @container (max-width:11rem) {
@@ -1049,5 +1109,118 @@ body:has(dialog[open]) {
   }
   .large #people button {
     padding: 0;
+  }
+}
+
+/* 端末の設定で動きを抑える場合にも、色と形で状態がわかる。 */
+button:enabled:active {
+  background-color: #e4eee6;
+}
+.action:enabled:active,
+nav [aria-pressed="true"]:active,
+#back:active {
+  background: #103b34;
+  color: white;
+}
+#people #remove-current:active {
+  background: #f5e3d9;
+}
+.price,
+.line b,
+.sub b,
+strong,
+#cash {
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.reason {
+  line-break: strict;
+  text-wrap: balance;
+}
+.name,
+.note {
+  line-break: strict;
+  text-wrap: pretty;
+}
+#detail .line,
+#bill .line {
+  flex-wrap: wrap;
+  column-gap: 0.5rem;
+  row-gap: 0.1rem;
+}
+.line b {
+  margin-left: auto;
+}
+.mark,
+.minus {
+  font-family: Arial, sans-serif;
+}
+.mark {
+  font-size: 0;
+  position: relative;
+}
+.mark::before,
+.mark::after {
+  content: "";
+  height: 2px;
+  width: 13px;
+  background: currentColor;
+  position: absolute;
+  border-radius: 2px;
+}
+.mark::after {
+  transform: rotate(90deg);
+}
+.chosen button[aria-pressed="true"] .mark::before {
+  width: 12px;
+  height: 6px;
+  border: solid currentColor;
+  border-width: 0 0 2px 2px;
+  background: none;
+  transform: translateY(-1px) rotate(-45deg);
+}
+.chosen button[aria-pressed="true"] .mark::after {
+  display: none;
+}
+@media (max-width: 380px) {
+  .large #detail .line {
+    font-size: 1.06rem;
+  }
+  .large .paper p {
+    font-size: 0.9rem;
+  }
+  .large .paper {
+    padding-inline: 5%;
+  }
+  .large #detail {
+    margin-block: 1rem;
+  }
+  .large #scope button {
+    font-size: 0.9rem;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  button {
+    transition:
+      background-color 120ms,
+      color 120ms,
+      box-shadow 120ms;
+  }
+  button:active .mark {
+    transform: scale(0.9);
+  }
+  .mark {
+    transition: transform 100ms;
+  }
+  dialog[open]:not(#guest),
+  #guest[open] .paper {
+    animation: reveal-sheet 160ms ease-out;
+  }
+  @keyframes reveal-sheet {
+    from {
+      transform: translateY(8px);
+    }
+    to {
+      transform: none;
+    }
   }
 }

@@ -11,6 +11,14 @@
 
 ChromiumとWebKitで新案の幅320・375・390・901・1366px、案03の390・1366pxを確認した。新案では直接の明細表示、数量訂正、個別・合算、預かり金クリア、確定後の復元を検証した。iPhone実機での親指の届き方、手渡し時の読みやすさは未確認。
 
+### お客様に見せる明細と操作の参考資料
+
+- HP の salon.css にある窓の光、深緑、伝票の切り口を引き継ぐ。合計、個人別の施術、割引理由の順で読めるようにし、長い明細でも「レジに戻る」を下端に残す。
+- [Appleのボタン設計](https://developer.apple.com/design/human-interface-guidelines/buttons)では原則44pt四方、[WCAG 2.2のターゲットサイズ](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html)では例外を含む24 CSS px四方が基準。単位と基準は別。試作では主要なボタンの目安を44 CSS px四方とした。
+- [リフロー](https://www.w3.org/WAI/WCAG22/Understanding/reflow.html)を参考に狭い幅では長い品名や金額を折り返す。[操作による動き](https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html)を参考に動きを減らす設定を尊重する。通常時は明細を開くときだけ紙を8px、160msで移動する。金額の更新は待たせない。
+
+ChromiumとWebKitのタッチ操作で幅320・375・390・430・768pxを確認。320×568で文字125%のときも2名分の合計と戻る操作が最初に見える。iPhone DuoシミュレータのSafariでもレジと2名分の明細を目視した。実機での操作性やWCAG全体への適合は未評価。
+
 ### 人数が増えたときの切替・商品検索・読取の試作
 
 - 2人まではタブ、3人からは前後移動と「一覧」。一覧の数字は空の伝票も含む人数。合算は金額のある人だけが対象。削除しても残った人の番号を変えない。
