@@ -68,8 +68,20 @@ window.folio = (() => {
     $("#prev-person").disabled = position === 0;
     $("#next-person").disabled = position === bills.length - 1;
     $("#list").innerHTML = "一覧 <span>" + bills.length + "</span>";
-    $("#empty").hidden = active.rows.length > 0 || bills.length === 1;
-    $("#empty span").textContent = "お客様 " + active.id + "　未入力";
+    const tab = $("#people [aria-pressed=true]");
+    if (active.rows.length || bills.length > 1) {
+      const close = document.createElement("button");
+      close.type = "button";
+      close.id = "remove-current";
+      close.textContent = "×";
+      close.title = "お客様 " + active.id + " を削除";
+      close.setAttribute("aria-label", close.title);
+      close.onclick = (event) => {
+        event.stopPropagation();
+        remove(active.id);
+      };
+      tab.after(close);
+    }
     $("#entries").innerHTML = bills
       .map(
         (b) =>
@@ -195,7 +207,6 @@ window.folio = (() => {
       $("#roster").close();
       select(+btn.dataset.switch);
     };
-    $("#remove-empty").onclick = () => remove(state.id);
     for (const b of document.querySelectorAll("[data-dismiss]"))
       b.onclick = () => b.closest("dialog").close();
     $("#query").oninput = () => {

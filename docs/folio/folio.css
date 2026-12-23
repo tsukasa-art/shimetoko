@@ -883,7 +883,6 @@ body:has(dialog[open]) {
   color: var(--pine);
   min-height: 44px;
 }
-#empty,
 .entry,
 .find-row,
 #scan {
@@ -891,13 +890,40 @@ body:has(dialog[open]) {
   align-items: center;
   gap: 0.55em;
 }
-#empty {
-  justify-content: space-between;
-  background: #f6f1e7;
-  padding: 0 0.7rem;
-  margin-bottom: 0.8rem;
+/* 選択と削除のタップ領域を分け、見た目は一枚のタブにする。 */
+#people button:has(+ #remove-current) {
+  border-top-right-radius: 0;
 }
-#remove-empty,
+#people #remove-current {
+  flex: 0 0 44px;
+  margin-left: -4px;
+  border-radius: 0 11px 0 0;
+  border-top-color: #ab733b;
+  background: var(--page);
+  color: var(--muted);
+  font:
+    400 1.4rem/1 Arial,
+    sans-serif;
+}
+#people #remove-current:hover {
+  color: #913e29;
+}
+@container (max-width: 14rem) {
+  #people [data-person] {
+    font-size: min(1rem, 4.5cqw + 6px);
+  }
+  #people.compact [data-person] {
+    white-space: normal;
+    line-height: 1.15;
+    word-break: keep-all;
+    font-size: min(1rem, 7cqw);
+  }
+}
+@media (max-width: 365px) {
+  #list span {
+    display: none;
+  }
+}
 [data-remove] {
   color: #913e29;
   min-width: 48px;
