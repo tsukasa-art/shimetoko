@@ -327,3 +327,36 @@ body:has(dialog[open]) {
     font-size: 0.9rem;
   }
 }
+
+#pay {
+  container-type: inline-size;
+}
+.payment-entry {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.5rem;
+}
+.payment-entry .field {
+  width: 100%;
+}
+#clear-cash {
+  min-height: 48px;
+  padding: 0 0.4em;
+  font-size: 1rem;
+  color: var(--pine);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+#clear-cash:disabled {
+  color: #63746c;
+  text-decoration: none;
+}
+@container (max-width: 20rem) {
+  .payment-entry {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .payment-entry label {
+    grid-column: 1 / -1;
+  }
+}

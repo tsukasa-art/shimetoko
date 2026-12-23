@@ -282,6 +282,7 @@ function received() {
     : NaN;
 }
 function balance() {
+  $("#clear-cash").disabled = !cash.value;
   const amount = received();
   const valid = Number.isFinite(amount);
   const short = amount < total;
@@ -307,6 +308,10 @@ cash.onblur = () => {
     cash.value = received().toLocaleString("ja-JP");
 };
 cash.oninput = balance;
+$("#clear-cash").onclick = () => {
+  cash.value = "";
+  balance();
+};
 $("#balance").setAttribute("aria-live", "polite");
 for (const b of $("#quick").children)
   b.onclick = () => {

@@ -70,8 +70,9 @@
             お客様に明細を見せる <span aria-hidden="true">↗</span>
           </button>
           <form id="pay">
-            <label class="between" for="cash"
-              >お預かり<span class="field"
+            <div class="payment-entry">
+              <label for="cash">お預かり</label>
+              <span class="field"
                 >¥<input
                   type="text"
                   inputmode="numeric"
@@ -79,8 +80,17 @@
                   maxlength="9"
                   placeholder="金額"
                   id="cash"
-                  aria-describedby="balance" /></span
-            ></label>
+                  aria-describedby="balance"
+              /></span>
+              <button
+                type="button"
+                id="clear-cash"
+                aria-label="お預かり金額をクリア"
+                disabled
+              >
+                クリア
+              </button>
+            </div>
             <div id="quick">
               <button type="button" data-yen="exact">ちょうど</button
               ><button type="button" data-yen="5000">5,000円</button
