@@ -180,7 +180,10 @@ function render() {
   $("#confirm").textContent = target + "の会計を確定";
   $("#notice").textContent = target + " 合計" + total + "円";
   $("#show").disabled = $("#open").disabled = cash.disabled = !total;
-  for (const b of $("#quick").children) b.disabled = !total;
+  for (const button of $("#quick").children) {
+    const preset = button.dataset.yen;
+    button.disabled = !total || (preset !== "exact" && Number(preset) < total);
+  }
   menu();
   balance();
 }

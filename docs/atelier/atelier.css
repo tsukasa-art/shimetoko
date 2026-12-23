@@ -309,3 +309,21 @@ body:has(dialog[open]) {
     display: none;
   }
 }
+
+#quick,
+.large #quick {
+  grid-template-columns: 1.1fr 1fr 1.2fr;
+}
+#quick button {
+  white-space: nowrap;
+}
+#quick button:disabled {
+  background: #eef1ed;
+  color: #63746c;
+  border-color: #d2dad4;
+}
+@media (max-width: 360px) {
+  .large #quick button {
+    font-size: 0.9rem;
+  }
+}
