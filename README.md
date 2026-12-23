@@ -64,7 +64,7 @@
 | データ | IndexedDB、localStorage、JSON |
 | 配信 | Cloudflare Pages |
 
-コード構成の詳細は[MODULE_STRUCTURE.md](MODULE_STRUCTURE.md)を参照してください。
+[現行のモジュール構成](MODULE_STRUCTURE.md)と[次期アーキテクチャ案・会計の検証例](docs/architecture.md)を参照してください。
 
 ## デモの操作
 
