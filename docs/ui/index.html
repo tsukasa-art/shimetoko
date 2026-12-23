@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Salon Register ｜ 会計パネルの見本</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="preview.js"></script>
+</head>
+<body>
+<header><div class="wrap bar"><div class="brand"><svg width="30" height="30" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="8" cy="23" r="4"/><circle cx="23" cy="23" r="4"/><path d="M11 20 26 3Q27 7 23 11L16 17M20 20 5 3Q4 7 8 11L15 17"/></svg>Salon Register</div><span>UI STUDY　/　01</span></div></header>
+<main class="wrap">
+<section class="controls">
+<p class="kicker">CHECKOUT</p>
+<h1>会計パネル</h1>
+<p class="intro">金額と会計の対象を変えて、割引やお釣りの見え方を確認できます。実際の会計や保存は行いません。</p>
+<fieldset><legend>テーマ</legend>
+<div class="choices" id="themes">
+<button data-theme="leaf" aria-pressed="true"><i></i>リーフ</button>
+<button data-theme="ink" aria-pressed="false"><i></i>インク</button>
+<button data-theme="plum" aria-pressed="false"><i></i>プラム</button>
+</div></fieldset>
+<fieldset><legend>状態の見本</legend>
+<div class="choices" id="examples">
+<button data-case="empty">未入力</button><button data-case="short">不足</button><button data-case="ready">確定可能</button><button data-case="busy">保存中</button><button data-case="error">保存失敗</button><button data-case="done">完了</button>
+</div></fieldset>
+<div class="hint"><strong id="noteTitle"></strong><p id="note"></p></div>
+</section>
+<section class="paper" aria-labelledby="billTitle">
+<div class="between"><h2 id="billTitle">お会計</h2><span class="tag">サンプル</span></div>
+<fieldset id="scope"><legend>会計の対象</legend>
+<div class="split">
+<label><input type="radio" name="who" value="one" checked>お客様 1</label>
+<label><input type="radio" name="who" value="all">全員（2名）</label>
+</div></fieldset>
+<div class="between"><span>カット</span><span><s>¥4,800</s>　¥2,800</span></div>
+<p class="discount">カラーセット割引　−¥2,000</p>
+<div class="between"><span>おしゃれ染め</span><span>¥6,600</span></div>
+<div id="second" class="between" hidden><span>シャンプー <small>お客様 2</small></span><span>¥1,000</span></div>
+<div class="between total"><span>合計（税込）</span><b id="total">¥9,400</b></div>
+<label for="paid">お預かり金額</label>
+<div class="field"><span aria-hidden="true">¥</span><input inputmode="numeric" id="paid" type="text" maxlength="8" autocomplete="off" aria-describedby="balance"></div>
+<div class="quick"><button data-pay="exact">ちょうど</button><button data-pay="10000">1万円</button><button data-pay="20000">2万円</button></div>
+<div id="balance" class="between"><span id="caption">お釣り</span><b id="change"></b></div>
+<div role="status" aria-atomic="true" id="status"></div>
+<button id="submit"></button>
+</section>
+</main>
+</body></html>
