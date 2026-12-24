@@ -61,45 +61,21 @@
     <main>
       <section>
         <header>
-          <h2>繊細</h2>
+          <h2>角形</h2>
           <a href="index.html">単独で開く ↗</a>
         </header>
-        <iframe title="繊細な案のレジ"></iframe>
+        <iframe src="index.html" title="角形のレジ"></iframe>
       </section>
       <section>
         <header>
           <h2>無骨</h2>
           <a href="index.html#bold">単独で開く ↗</a>
         </header>
-        <iframe title="無骨な案のレジ"></iframe>
+        <iframe src="index.html#bold" title="無骨な案のレジ"></iframe>
       </section>
     </main>
     <p>
-      左右は別々に操作できます。同じ伝票で比べるときはレジ上部の「繊細」「無骨」を切り替えてください。
+      左右は別々に操作できます。同じ伝票で比べるときはレジ上部の「角形」「無骨」を切り替えてください。
     </p>
-    <p><a id="pair" href="?square">角形と無骨を比べる</a></p>
-    <script>
-      const square = new URLSearchParams(location.search).has("square");
-      if (square) {
-        const pair = document.querySelector("#pair");
-        pair.href = "compare.html";
-        pair.textContent = "繊細と無骨を比べる";
-      }
-      const first = square ? "角形" : "繊細";
-      document.querySelectorAll("section").forEach((section, i) => {
-        const label = i ? "無骨" : first;
-        const url =
-          "index.html" + (square ? "?square" : "") + (i ? "#bold" : "");
-        section.querySelector("h2").textContent = label;
-        section.querySelector("a").href = url;
-        const frame = section.querySelector("iframe");
-        frame.title = label + "のレジ";
-        frame.src = url;
-      });
-      document.querySelector("p").textContent =
-        "左右は別々に操作できます。同じ伝票で比べるときはレジ上部の「" +
-        first +
-        "」「無骨」を切り替えてください。";
-    </script>
   </body>
 </html>

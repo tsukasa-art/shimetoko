@@ -3,7 +3,7 @@ const { chromium, webkit } = require("playwright");
 const assert = require("node:assert/strict");
 const { pathToFileURL } = require("node:url");
 const path = require("node:path");
-const url = pathToFileURL(path.join(__dirname, "index.html")).href + "?square";
+const url = pathToFileURL(path.join(__dirname, "index.html")).href;
 async function verify(engine) {
   const browser = await engine.launch();
   try {
@@ -38,7 +38,23 @@ async function verify(engine) {
         s + " outside " + container,
       );
     };
+    await page.goto(new URL("compare.html", url).href);
+    for (const [i, mode] of ["square", "bold"].entries()) {
+      const frame = page.frameLocator("iframe").nth(i);
+      await frame
+        .locator("html." + mode + " #" + mode + '[aria-pressed="true"]')
+        .waitFor();
+    }
     await reset();
+    assert(await page.locator("html.square #square").isVisible());
+    await tap("nav button:last-child");
+    await tap(add(12));
+    await tap("#bold");
+    await total("¥10,400");
+    await tap("#square");
+    await total("¥10,400");
+    await tap("#undo");
+    await tap("nav button:first-child");
     await page.setViewportSize({ width: 320, height: 568 });
     await tap("#scale");
     const clear = await box("#clear-selection");
