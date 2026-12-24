@@ -1,25 +1,44 @@
 /* 無骨案と操作の位置を共有し、色と文字の強弱だけで区別する。 */
 :root.refined {
-  --page: #faf9f4;
-  --ink: #202927;
-  --pine: #184e42;
-  --muted: #515e58;
+  --page: #fffdf9;
+  --ink: #172f33;
+  --pine: #00665e;
+  --muted: #505b5b;
   --gold: #87451f;
-  --tint: #dfece4;
+  --tint: #d7f0e9;
   --rule: #c7cdc5;
   --line: #dee1d9;
   --weight: 500;
   --radius: 2px;
   --num: system-ui, "Helvetica Neue", sans-serif;
-  --key: #e8e9e2;
-  --signal: #ffcb57;
+  --key: #e7ecea;
+  --customer: #164c51;
+  --category: #ffdfbd;
+  --paper: #f5efe6;
+  --copper: #a9572a;
+}
+:root.refined[data-palette="berry"] {
+  --ink: #342531;
+  --customer: #513247;
+  --pine: #843252;
+  --tint: #f7e1e6;
+  --category: #f4dfc2;
+  --key: #ede8e8;
+}
+:root.refined[data-palette="indigo"] {
+  --ink: #1e293a;
+  --customer: #243753;
+  --pine: #1a598e;
+  --tint: #ddeaf8;
+  --category: #fbd9b6;
+  --key: #e8ecf0;
 }
 .refined h1 {
   font-weight: 700;
   letter-spacing: -0.035em;
 }
 .refined h1 svg {
-  color: var(--ink);
+  color: var(--copper);
 }
 .refined .modes button:before {
   background: transparent;
@@ -31,16 +50,18 @@
 .refined :is(#people button, nav button, #scope button, .action) {
   transition: none;
 }
-.refined #people [aria-pressed="true"] {
+.refined #people [aria-pressed="true"],
+.refined #people #remove-current {
+  background: var(--customer);
   box-shadow: none;
 }
 .refined nav button {
   font-weight: 600;
 }
 .refined nav [aria-pressed="true"] {
-  background: var(--ink);
-  box-shadow: inset 0 -4px var(--signal);
-  color: white;
+  background: var(--category);
+  box-shadow: inset 0 -3px var(--copper);
+  color: var(--ink);
 }
 .refined .choice {
   border-color: var(--line);
@@ -79,7 +100,7 @@
   font-weight: 600;
 }
 .refined #selection {
-  background: #efefe8;
+  background: var(--paper);
   box-shadow: none;
   border-color: var(--rule);
 }
@@ -101,6 +122,31 @@
   color: var(--ink);
   border-color: transparent;
 }
+.refined #preview:enabled,
+.refined #list span {
+  color: var(--pine);
+  background: var(--key);
+}
+.refined #people [aria-pressed="false"],
+.refined #scope [aria-pressed="false"] {
+  color: var(--muted);
+}
+.refined :is(#open, #confirm, #quick button):disabled {
+  background: #eeefec;
+  color: #596360;
+  border-color: transparent;
+}
+.refined #bill .sub {
+  color: var(--customer);
+}
+.refined #quick button:enabled {
+  background: var(--tint);
+  color: var(--pine);
+  border-color: var(--pine);
+}
+.refined #quick button:disabled {
+  background: transparent;
+}
 .refined #preview:disabled {
   color: var(--muted);
 }
@@ -114,7 +160,7 @@
 }
 .refined .summary {
   box-shadow: none;
-  background: #edeee6;
+  background: var(--paper);
   color: var(--ink);
 }
 .refined #guest {
@@ -124,13 +170,16 @@
   box-shadow: none;
 }
 .refined :is(#open, #confirm):enabled {
-  color: var(--ink);
-  background: var(--signal);
+  color: white;
+  background: var(--pine);
 }
 .refined :is(#open, #confirm):enabled:active {
-  background: #efac29;
+  background: var(--customer);
 }
-.refined #quick button:enabled:active,
+.refined #quick button:enabled:active {
+  color: white;
+  background: var(--pine);
+}
 .refined #preview:enabled:active {
-  background: #ccd9d0;
+  background: var(--tint);
 }

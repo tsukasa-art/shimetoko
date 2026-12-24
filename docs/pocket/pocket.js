@@ -107,8 +107,10 @@ document.addEventListener("DOMContentLoaded", () => {
   };
   placeUndo();
   narrow.addEventListener("change", placeUndo);
-  const trial = new URLSearchParams(location.search).has("trial");
+  const params = new URLSearchParams(location.search);
+  const trial = params.has("trial");
   if (trial) {
+    document.documentElement.dataset.palette = params.get("palette") || "sea";
     $("#square").textContent = "簡素";
     $("#square").id = "refined";
   }
