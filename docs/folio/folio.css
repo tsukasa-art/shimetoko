@@ -1224,3 +1224,192 @@ strong,
     }
   }
 }
+
+/* PCでは左右の紙面の高さを揃え、金額と操作は一覧の外に置く。 */
+@media (min-width: 901px) and (min-height: 690px) {
+  body {
+    display: flex;
+    flex-direction: column;
+    height: 100dvh;
+    padding-bottom: clamp(12px, 2.5dvh, 32px);
+  }
+  header {
+    flex: none;
+    margin-block: 0;
+    padding-block: clamp(8px, calc(6dvh - 32px), 32px);
+  }
+  main {
+    margin-block: 0;
+    align-items: stretch;
+    flex: 1 0 auto;
+    max-height: 960px;
+  }
+  .desk,
+  .book,
+  #host,
+  .ticket {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .book,
+  .ticket {
+    flex: 1;
+  }
+  .art {
+    min-height: clamp(139px, calc(31dvh - 69px), 183px);
+    background-color: var(--page);
+    --scene-width: min(100%, 57dvh);
+    background-size:
+      var(--scene-width) 100%,
+      var(--scene-width) auto;
+    background-repeat: no-repeat;
+    background-position:
+      right center,
+      right 22%;
+  }
+  #catalog,
+  #bill {
+    height: 0;
+    min-height: 9rem;
+    flex: 1 0 auto;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: #73978a transparent;
+    scrollbar-gutter: stable;
+    margin-inline: -5px;
+    padding-inline: 5px;
+    scroll-padding: 5px;
+    /* 上下に続きがあるときだけ、端に薄い影を出す。 */
+    background:
+      linear-gradient(var(--page) 35%, transparent) top / 100% 32px local,
+      linear-gradient(transparent, var(--page) 65%) bottom / 100% 32px local,
+      linear-gradient(#274e401c, transparent) top / 100% 12px scroll,
+      linear-gradient(transparent, #274e401c) bottom / 100% 12px scroll;
+    background-repeat: no-repeat;
+  }
+  #catalog {
+    min-height: 12rem;
+  }
+  :is(#catalog, #bill) button:focus-visible {
+    outline-offset: -3px;
+  }
+  .book:has(#finder:not([hidden])) .art {
+    min-height: 120px;
+    --scene-width: min(100%, 390px);
+  }
+  .tools {
+    border-top: 1px solid var(--line);
+    margin-top: 0;
+    padding-top: 0.35rem;
+  }
+  #balance {
+    min-height: 3.8em;
+  }
+}
+@media (min-width: 901px) and (min-height: 690px) and (max-height: 849px) {
+  body {
+    padding-bottom: 12px;
+  }
+  header {
+    padding-block: 8px;
+  }
+  .ticket {
+    padding-block: 0.8rem 0.65rem;
+  }
+  .head {
+    margin-bottom: 0.45rem;
+  }
+  #bill {
+    margin-block: 0.6rem;
+    min-height: 7.5rem;
+  }
+  .summary {
+    padding-block: 0.4rem;
+  }
+  .total strong {
+    font-size: 2.05rem;
+  }
+  #pay {
+    margin-top: 0.7rem;
+  }
+  #quick {
+    margin: 0.5rem 0;
+  }
+  #balance,
+  #done .between {
+    padding: 0.35rem 0 0.7rem;
+    min-height: 3rem;
+  }
+  .fine {
+    margin-top: 0.5rem;
+  }
+  .choice > button:first-child {
+    min-height: 3.35rem;
+  }
+  nav {
+    padding-block: 0.45rem;
+  }
+  .book {
+    padding-block: 0.65rem 0.4rem;
+  }
+  .book:has(#finder:not([hidden])) .art {
+    min-height: 115px;
+  }
+  #finder {
+    margin-top: 0.5rem;
+  }
+}
+
+@media (min-width: 901px) and (min-height: 690px) and (max-height: 989px) {
+  .large header {
+    padding-block: 8px;
+  }
+  .large .ticket {
+    padding-block: 0.8rem 0.65rem;
+  }
+  .large .head {
+    margin-bottom: 0.45rem;
+  }
+  .large #bill {
+    margin-block: 0.6rem;
+    min-height: 7.5rem;
+  }
+  .large .summary {
+    padding-block: 0.4rem;
+  }
+  .large .total strong {
+    font-size: 2.05rem;
+  }
+  .large #pay {
+    margin-top: 0.7rem;
+  }
+  .large #quick {
+    margin: 0.5rem 0;
+  }
+  .large #balance,
+  .large #done .between {
+    padding: 0.35rem 0 0.7rem;
+    min-height: 3rem;
+  }
+  .large .fine {
+    margin-top: 0.5rem;
+  }
+}
+@media (min-width: 901px) and (min-height: 690px) and (max-height: 829px) {
+  .large body {
+    height: auto;
+  }
+  .large main {
+    max-height: none;
+    align-items: start;
+  }
+  .large #catalog,
+  .large #bill {
+    height: auto;
+    overflow: visible;
+    min-height: 0;
+    background: none;
+  }
+}

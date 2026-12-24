@@ -86,8 +86,10 @@
             </div>
             <div id="results" role="status"></div>
           </div>
-          <div id="menu" data-include-selected></div>
-          <button id="more" hidden>さらに表示</button>
+          <div id="catalog" role="region" aria-label="施術と商品の一覧">
+            <div id="menu" data-include-selected></div>
+            <button id="more" hidden>さらに表示</button>
+          </div>
           <div class="tools">
             <p class="note" id="note"></p>
             <button id="undo">↶ 元に戻す</button>
@@ -104,7 +106,7 @@
             <button aria-pressed="true" id="one"></button
             ><button aria-pressed="false" id="all"></button>
           </div>
-          <div id="bill"></div>
+          <div id="bill" role="region" aria-label="会計の内訳"></div>
           <div class="summary">
             <div class="between total">
               <span>合計<span class="tax">（税込）</span></span

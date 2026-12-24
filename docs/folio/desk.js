@@ -40,7 +40,10 @@ window.folio = (() => {
       codes.set(digits + ((10 - (sum % 10)) % 10), i);
     });
   }
+  let previousGroup;
   function filter(group) {
+    if (previousGroup !== group) $("#catalog").scrollTop = 0;
+    previousGroup = group;
     $("#finder").hidden = group !== 4;
     $("#more").hidden = true;
     if (group !== 4) {
@@ -60,7 +63,11 @@ window.folio = (() => {
       : "見つかりません。商品名か番号を確認してください。";
     return new Set(ids.slice(0, limit));
   }
+  let previousTarget;
   function refresh(bills, active) {
+    const target = state.all ? "all" : active.id;
+    if (previousTarget !== target) $("#bill").scrollTop = 0;
+    previousTarget = target;
     const compact = bills.length > 2;
     const position = bills.indexOf(active);
     $("#people").classList.toggle("compact", compact);
@@ -189,6 +196,21 @@ window.folio = (() => {
   }
   function initialize() {
     buildCatalog();
+    // キーボードでスクロールできる領域だけをタブ移動の対象にする。
+    for (const region of [$("#catalog"), $("#bill")]) {
+      const syncFocus = () => {
+        const scrollable =
+          getComputedStyle(region).overflowY === "auto" &&
+          region.scrollHeight > region.clientHeight + 1;
+        if (scrollable) region.tabIndex = 0;
+        else region.removeAttribute("tabindex");
+      };
+      new ResizeObserver(syncFocus).observe(region);
+      new MutationObserver(syncFocus).observe(region, {
+        childList: true,
+        subtree: true,
+      });
+    }
     function step(direction) {
       const index = state.people.indexOf(current());
       const person = state.people[index + direction];
@@ -210,6 +232,7 @@ window.folio = (() => {
     for (const b of document.querySelectorAll("[data-dismiss]"))
       b.onclick = () => b.closest("dialog").close();
     $("#query").oninput = () => {
+      $("#catalog").scrollTop = 0;
       limit = pageSize;
       menu();
     };
