@@ -38,6 +38,29 @@ async function verify(engine) {
         s + " outside " + container,
       );
     };
+    await reset();
+    await page.setViewportSize({ width: 320, height: 568 });
+    await tap("#scale");
+    const clear = await box("#clear-selection");
+    const undo = await box("#undo");
+    assert(Math.abs(clear.y - undo.y) < 3);
+    assert(undo.y + undo.height <= (await box("footer")).y);
+    await tap("#clear-selection");
+    await total("¥0");
+    assert(await page.isDisabled("#clear-selection"));
+    await tap("#undo");
+    await total("¥9,400");
+    await tap("#scale");
+    await page.setViewportSize({ width: 393, height: 852 });
+    await combine();
+    await tap("#close");
+    await tap('[data-person="2"]');
+    await tap("#clear-selection");
+    await total("¥9,400");
+    await check("#count", "お客様 1");
+    await tap("#undo");
+    await total("¥10,400");
+    await check("#count", "2名まとめて");
     for (const route of ["bill", "summary", "tab"]) {
       await reset();
       await combine();
@@ -119,6 +142,28 @@ async function verify(engine) {
     await tap("#open");
     await tap('[data-yen="10000"]');
     await check("#value", "¥600");
+    await page.setViewportSize({ width: 1512, height: 852 });
+    await page.goto(url + "#bold");
+    await tap('[data-person="2"]');
+    await tap("nav button:last-child");
+    for (const id of [12, 13, 13, 13, 17, 17]) await tap(add(id));
+    await check("#total", "¥15,700");
+    const bill = await page.innerText("#bill");
+    await tap('[data-yen="exact"]');
+    await tap("#clear-bill");
+    await check("#total", "¥0");
+    assert.equal(await page.inputValue("#cash"), "");
+    assert(await page.isDisabled("#confirm"));
+    assert(await page.isDisabled("#clear-bill"));
+    assert(await page.isVisible('[data-person="2"][aria-pressed="true"]'));
+    await tap('[data-person="1"]');
+    await check("#total", "¥9,400");
+    await tap("#undo");
+    await check("#total", "¥15,700");
+    assert.equal(await page.innerText("#bill"), bill);
+    await tap("#show");
+    assert(!(await page.innerText("#detail")).includes("クリア"));
+    await tap("#back");
     console.log(engine.name(), "OK", tops);
   } finally {
     await browser.close();

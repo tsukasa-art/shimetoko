@@ -10,13 +10,34 @@ window.productControls = (id, name, price, n) => `
   </button>
   <button class="minus" data-id="${id}" aria-label="${name}を1点減らす" ${n ? "" : "disabled"}>−</button>
  </div>`;
+// クリアは明細単位で履歴に積み、お客様の枠と他の人の注文を残す。
+function clearButton(id, active) {
+  const button = document.createElement("button");
+  button.id = id;
+  button.type = "button";
+  button.disabled = !active.rows.length;
+  button.textContent = id === "clear-bill" ? "明細をクリア" : "クリア";
+  button.setAttribute("aria-label", `お客様 ${active.id} の明細をクリア`);
+  button.onclick = () => {
+    if (state.id !== active.id || button.disabled || !$("#done").hidden) return;
+    remember();
+    current().q = {};
+    closeSheet();
+    update();
+    $("#notice").textContent =
+      `お客様 ${active.id} の明細をクリアしました。` + $("#notice").textContent;
+    $("#undo").focus({ preventScroll: true });
+  };
+  return button;
+}
+
 let currentSelection;
 window.renderSelection = (selected, active, change) => {
   const combined = selected.length > 1;
   const label = combined
     ? selected.length + "名まとめて"
     : "お客様 " + active.id;
-  $("#who").textContent = label + " の明細";
+  $("#who").innerHTML = label + "<span> の明細</span>";
   if (currentSelection !== label) $("#chosen").scrollTop = 0;
   currentSelection = label;
   $("#chosen").innerHTML = combined
@@ -50,6 +71,25 @@ window.renderSelection = (selected, active, change) => {
             'を1点減らす">−</button></div>',
         )
         .join("") || "<p>施術や商品を選んでください</p>";
+  $("#clear-selection")?.remove();
+  const mobileRow = combined
+    ? $("#chosen [data-target]:disabled")?.parentElement
+    : $("#selection .between");
+  mobileRow?.insertBefore(
+    clearButton("clear-selection", active),
+    mobileRow.querySelector("b, #undo"),
+  );
+
+  const heading = $(`#bill [data-customer="${active.id}"] .sub`);
+  if (heading) {
+    heading.insertBefore(
+      clearButton("clear-bill", active),
+      heading.querySelector("b"),
+    );
+  } else if (!combined) {
+    $("#bill p").append(clearButton("clear-bill", active));
+  }
+
   if (change) {
     const key = combined
       ? '[data-target="' + change.person + '"]'
@@ -83,7 +123,7 @@ document.addEventListener("DOMContentLoaded", () => {
     button.onclick = () => style(button.id);
   $("#chosen").onclick = (e) => {
     const b = e.target.closest("button");
-    if (!b) return;
+    if (!b || b.id === "clear-selection") return;
     if (b.dataset.target) {
       select(+b.dataset.target);
       return;

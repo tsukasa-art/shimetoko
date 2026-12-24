@@ -632,3 +632,51 @@ nav [aria-pressed="true"] {
 .product-row .minus:enabled:active {
   background: var(--tint);
 }
+
+/* 明細のクリアは、対象のお客様と同じ行に置く。 */
+#clear-selection,
+#clear-bill {
+  flex: none;
+  padding-inline: 0.35em;
+  color: #893e27;
+  font-size: 0.9rem;
+  text-decoration: none;
+  margin: 0;
+}
+#clear-selection:disabled,
+#clear-bill:disabled {
+  color: var(--muted);
+  opacity: 0.7;
+}
+#clear-selection:enabled:active,
+#clear-bill:enabled:active {
+  background: #f5e3d9;
+}
+#bill p:has(#clear-bill),
+#selection > .between,
+#chosen .picked:has(#clear-selection),
+#bill .sub:has(#clear-bill) {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+#selection > .between {
+  column-gap: 0.4rem;
+}
+#selection #who {
+  margin-right: auto;
+}
+#bill p #clear-bill {
+  margin-left: auto;
+}
+@media (max-width: 400px) {
+  .large #who span {
+    display: none;
+  }
+  .large #selection > .between {
+    column-gap: 0.2rem;
+  }
+  .large #selection #undo {
+    font-size: 0.82rem;
+  }
+}

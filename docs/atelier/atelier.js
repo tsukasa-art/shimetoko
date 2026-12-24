@@ -199,7 +199,6 @@ function render(change) {
     )
     .join("");
   window.folio?.refresh(bills, active);
-  window.renderSelection?.(selected, active, change);
   $("#undo").disabled = !stack.length;
   $("#undo").textContent = stack.at(-1)?.paid ? "前の会計を取消" : "↶ 元に戻す";
   $("#scope").hidden = filled.length < 2 || (!active.sum && !state.all);
@@ -211,6 +210,7 @@ function render(change) {
   $("#bill").innerHTML = total
     ? lines(selected, true)
     : "<p>お客様 " + active.id + " の施術や商品を選んでください。</p>";
+  window.renderSelection?.(selected, active, change);
   $("#detail").innerHTML = lines(selected, false);
   for (const id of ["#total", "#due", "#mobileTotal"])
     $(id).textContent = yen(total);
@@ -289,7 +289,7 @@ $("#people").onclick = (e) => {
   if (b) select(+b.dataset.person);
 };
 $("#bill").onclick = (e) => {
-  const b = e.target.closest("button");
+  const b = e.target.closest("[data-edit]");
   if (!b) return;
   closeSheet();
   select(+b.dataset.edit);
