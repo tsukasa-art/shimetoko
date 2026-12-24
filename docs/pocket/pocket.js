@@ -22,24 +22,15 @@ window.renderSelection = (selected, active, change) => {
   $("#chosen").innerHTML = combined
     ? selected
         .map((b) => {
+          const editing = b.id === active.id;
           const note =
             change?.person === b.id
-              ? "<small>" +
-                items[change.item][0] +
-                (change.quantity ? " × " + change.quantity : " を削除") +
-                "</small>"
+              ? `<small>${items[change.item][0]}${change.quantity ? " × " + change.quantity : " を削除"}</small>`
               : "";
-          return (
-            '<div class="picked"><button data-target="' +
-            b.id +
-            '">お客様 ' +
-            b.id +
-            " を修正" +
-            note +
-            "</button><b>" +
-            yen(b.sum) +
-            "</b></div>"
-          );
+          return `<div class="picked">
+            <button data-target="${b.id}" ${editing ? "disabled" : ""}>お客様 ${b.id} ${editing ? "編集中" : "を修正"}${note}</button>
+            <b>${yen(b.sum)}</b>
+          </div>`;
         })
         .join("")
     : active.rows

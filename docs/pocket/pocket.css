@@ -371,6 +371,10 @@ nav [aria-pressed="true"] {
     text-decoration: underline;
     text-underline-offset: 0.3em;
   }
+  .picked [data-target]:disabled {
+    text-decoration: none;
+    color: var(--ink);
+  }
   #chosen p {
     margin: 0.45em 0 0.85em;
     color: var(--muted);

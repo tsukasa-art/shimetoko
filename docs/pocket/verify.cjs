@@ -49,6 +49,10 @@ async function verify(engine) {
           route === "summary" ? '[data-target="2"]' : '[data-person="2"]',
         );
       }
+      const editing = page.locator('[data-target="2"]');
+      assert(await editing.isDisabled());
+      assert.match(await editing.innerText(), /編集中/);
+      assert(await page.locator('[data-target="1"]').isEnabled());
       await tap(add(12));
       await total("¥11,400");
       await tap("#open");
