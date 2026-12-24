@@ -126,7 +126,6 @@ window.folio = (() => {
     if (!state.people.length) state.people.push({ id: state.next++, q: {} });
     if (state.id === id)
       state.id = state.people[Math.min(index, state.people.length - 1)].id;
-    if (!quote(current()).sum) state.all = false;
     update();
     $("#notice").textContent =
       "お客様 " + id + " を削除しました。元に戻せます。";

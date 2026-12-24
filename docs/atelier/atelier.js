@@ -78,12 +78,16 @@ function lines(bills, editable) {
             "</div>"
           : "";
       return (
-        "<section>" +
+        '<section data-customer="' +
+        id +
+        '">' +
         heading +
         rows
           .map(
             (r) =>
-              '<div class="between line"><span>' +
+              '<div class="between line" data-item="' +
+              r.id +
+              '"><span>' +
               r.name +
               "</span><b>" +
               yen(r.cost) +
@@ -117,6 +121,8 @@ function menu() {
           price +
           '円"'
         : 'aria-pressed="' + Boolean(n) + '"';
+      if (product && window.productControls)
+        return window.productControls(i, name, price, n);
       const row = i === 0 && n ? quote(current()).rows[0] : null;
       return (
         '<div class="choice ' +
@@ -153,11 +159,25 @@ function menu() {
       ? "＋で追加、−で1点減らせます。"
       : "選んだ施術はもう一度押すと外せます。";
 }
-function render() {
-  const bills = state.people.map(quote),
-    active = bills.find((b) => b.id === state.id);
+// 直前に変えた行だけを、親ページや商品一覧を動かさずに見せる。
+function revealRow(pane, row) {
+  if (!row || !pane.clientHeight || getComputedStyle(pane).overflowY !== "auto")
+    return;
+  const view = pane.getBoundingClientRect();
+  const rect = row.getBoundingClientRect();
+  if (rect.top < view.top) pane.scrollTop += Math.floor(rect.top - view.top);
+  else if (rect.bottom > view.bottom)
+    pane.scrollTop += Math.ceil(rect.bottom - view.bottom);
+}
+function render(change) {
+  const bills = state.people.map(quote);
   const filled = bills.filter((b) => b.sum > 0);
-  if (filled.length < 2) state.all = false;
+  // 合算対象が1人になったら、その人を明示して個別会計へ戻す。
+  if (state.all && filled.length < 2) {
+    state.all = false;
+    if (filled.length) state.id = filled[0].id;
+  }
+  const active = bills.find((b) => b.id === state.id);
   const selected = state.all ? filled : [active];
   const sum = filled.reduce((a, b) => a + b.sum, 0);
   total = state.all ? sum : active.sum;
@@ -179,10 +199,11 @@ function render() {
     )
     .join("");
   window.folio?.refresh(bills, active);
-  window.renderSelection?.(selected, active);
+  window.renderSelection?.(selected, active, change);
   $("#undo").disabled = !stack.length;
   $("#undo").textContent = stack.at(-1)?.paid ? "前の会計を取消" : "↶ 元に戻す";
-  $("#scope").hidden = filled.length < 2 || !active.sum;
+  $("#scope").hidden = filled.length < 2 || (!active.sum && !state.all);
+  $("#one").disabled = !active.sum;
   $("#one").innerHTML = "この方だけ<b>" + yen(active.sum) + "</b>";
   $("#all").innerHTML = filled.length + "名まとめて<b>" + yen(sum) + "</b>";
   $("#one").setAttribute("aria-pressed", !state.all);
@@ -204,10 +225,29 @@ function render() {
   }
   menu();
   balance();
+  if (change) {
+    const group = $("#bill").querySelector(
+      '[data-customer="' + change.person + '"]',
+    );
+    revealRow(
+      $("#bill"),
+      group?.querySelector('[data-item="' + change.item + '"]'),
+    );
+    if (group)
+      $("#notice").textContent =
+        "お客様 " +
+        change.person +
+        " " +
+        items[change.item][0] +
+        " " +
+        change.quantity +
+        "点。" +
+        $("#notice").textContent;
+  }
 }
-function update() {
+function update(change) {
   cash.value = "";
-  render();
+  render(change);
 }
 function remember(paid = 0) {
   stack.push({ snapshot: structuredClone(state), paid });
@@ -237,9 +277,9 @@ $("#add").onclick = () => {
   $("#people [aria-pressed=true]").focus();
 };
 function select(id) {
-  if (state.id !== id || state.all) {
+  // 編集する人の変更では会計範囲を変えない。
+  if (state.id !== id) {
     state.id = id;
-    state.all = false;
     update();
   }
   $("#people [aria-pressed=true]").focus();
@@ -270,12 +310,12 @@ function changeItem(i, { minus, source = "menu" }) {
   q[i] =
     items[i][2] === "product" ? (q[i] || 0) + (minus ? -1 : 1) : Number(!q[i]);
   if (!Object.keys(q).some((k) => k !== "11" && q[k])) q[11] = 0;
-  if (!quote(current()).sum) state.all = false;
-  update();
+  update({ person: state.id, item: i, quantity: q[i] });
   if (source === "selection") return;
   const row = $('[data-id="' + i + '"]');
   const focusTarget = row
-    ? (minus && row.nextElementSibling) || row
+    ? (minus && !row.nextElementSibling?.disabled && row.nextElementSibling) ||
+      row
     : $("nav [aria-pressed=true]");
   focusTarget.focus({ preventScroll: true });
 }
