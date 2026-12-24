@@ -107,13 +107,19 @@ document.addEventListener("DOMContentLoaded", () => {
   };
   placeUndo();
   narrow.addEventListener("change", placeUndo);
+  const trial = new URLSearchParams(location.search).has("trial");
+  if (trial) {
+    $("#square").textContent = "簡素";
+    $("#square").id = "refined";
+  }
   const style = (mode) => {
-    document.documentElement.classList.toggle("bold", mode === "bold");
+    document.documentElement.classList.toggle("refined", mode === "refined");
+    document.documentElement.classList.toggle("bold", mode !== "square");
     document.documentElement.classList.toggle("square", mode === "square");
     for (const button of $(".modes").children)
       button.setAttribute("aria-pressed", button.id === mode);
   };
-  style(location.hash === "#bold" ? "bold" : "square");
+  style(location.hash === "#bold" ? "bold" : trial ? "refined" : "square");
   for (const button of $(".modes").children)
     button.onclick = () => style(button.id);
   $("#chosen").onclick = (e) => {

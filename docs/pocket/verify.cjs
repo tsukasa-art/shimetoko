@@ -45,6 +45,23 @@ async function verify(engine) {
         .locator("html." + mode + " #" + mode + '[aria-pressed="true"]')
         .waitFor();
     }
+    await page.goto(url + "?trial");
+    await tap("nav button:last-child");
+    const position = await box(plus(12));
+    await tap(plus(12));
+    await tap("#bold");
+    await total("¥10,400");
+    await tap("#refined");
+    assert(await page.locator("html.refined #refined").isVisible());
+    assert.deepEqual(await box(plus(12)), position);
+    await tap(plus(12));
+    await total("¥11,400");
+    await tap("#open");
+    await tap('[data-yen="exact"]');
+    assert(await page.isEnabled("#confirm"));
+    await tap("#confirm");
+    await tap("#next");
+    await total("¥1,000");
     await reset();
     assert(await page.locator("html.square #square").isVisible());
     await tap("nav button:last-child");
