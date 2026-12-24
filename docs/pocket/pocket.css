@@ -1,0 +1,587 @@
+/* 同じ伝票と操作位置で書体・面・境界だけを比較する。 */
+:root {
+  --page: #fffef9;
+  --ink: #12362f;
+  --muted: #52665d;
+  --pine: #155646;
+  --tint: #ecf3ec;
+  --rule: #c5d1c6;
+  --weight: 500;
+  --radius: 12px;
+}
+:root.bold {
+  --page: #fff;
+  --ink: #111e20;
+  --pine: #073937;
+  --muted: #303e3f;
+  --tint: #d9f0e7;
+  --rule: #657774;
+  --weight: 700;
+  --radius: 3px;
+}
+body,
+body:before {
+  background: var(--page);
+}
+body:before {
+  display: none;
+}
+header {
+  gap: 0.65rem;
+  border-bottom: 1px solid var(--rule);
+}
+.modes {
+  display: flex;
+  align-items: center;
+  margin-left: auto;
+}
+.modes button {
+  position: relative;
+  z-index: 0;
+  color: var(--muted);
+  padding-inline: 0.75em;
+  font-size: 0.94rem;
+  min-height: 44px;
+}
+.modes button:before {
+  content: "";
+  position: absolute;
+  inset: 5px 0;
+  background: var(--tint);
+  z-index: -1;
+}
+.modes button:first-child:before {
+  border-radius: var(--radius) 0 0 var(--radius);
+}
+.modes button:last-child:before {
+  border-radius: 0 var(--radius) var(--radius) 0;
+}
+.modes [aria-pressed="true"] {
+  color: white;
+}
+.modes [aria-pressed="true"]:before {
+  background: var(--pine);
+}
+#scale {
+  margin: 0;
+}
+.book,
+.ticket {
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+#selection {
+  display: none;
+}
+.bar {
+  align-items: center;
+}
+#people button,
+#people #remove-current {
+  border: 0;
+  background: none;
+  border-radius: 0;
+}
+#people [aria-pressed="true"],
+#people #remove-current {
+  background: var(--tint);
+}
+#people [aria-pressed="true"] {
+  border-radius: var(--radius) 0 0 var(--radius);
+  box-shadow: inset 3px 0 0 var(--pine);
+}
+#people #remove-current {
+  border-radius: 0 var(--radius) var(--radius) 0;
+}
+nav {
+  padding: 0;
+  border-bottom: 1px solid var(--rule);
+  gap: 0;
+}
+nav button,
+nav [aria-pressed="true"] {
+  border-radius: 0;
+  background: transparent;
+  color: var(--muted);
+  font-weight: 550;
+}
+nav [aria-pressed="true"] {
+  color: var(--pine);
+  box-shadow: inset 0 -3px var(--pine);
+  font-weight: 750;
+}
+.choice {
+  border-color: var(--line);
+}
+.choice > button:first-child {
+  font-weight: var(--weight);
+}
+.chosen .name {
+  font-weight: 700;
+}
+.chosen .mark {
+  background: var(--pine);
+}
+.price {
+  font-weight: var(--weight);
+}
+.action,
+.summary,
+#scope,
+#scope button,
+#query,
+.field,
+#quick button {
+  border-radius: var(--radius);
+}
+.bold h2,
+.bold h1 {
+  font-family: "Hiragino Sans", system-ui, sans-serif;
+  font-weight: 800;
+  letter-spacing: 0;
+}
+.bold h1 {
+  font-size: 1.65rem;
+}
+.bold .choice {
+  border-bottom-color: var(--rule);
+}
+.bold .mark {
+  background: transparent;
+  border: 2px solid var(--ink);
+  border-radius: 3px;
+  color: var(--ink);
+}
+.bold .chosen .mark {
+  background: var(--pine);
+  color: white;
+}
+.bold .chosen {
+  background: var(--tint);
+}
+.bold nav [aria-pressed="true"] {
+  background: var(--pine);
+  color: white;
+}
+.bold #people [aria-pressed="true"],
+.bold #people #remove-current {
+  color: white;
+  background: var(--ink);
+}
+.bold .summary {
+  box-shadow: inset 0 0 0 2px var(--ink);
+  background: var(--page);
+}
+.bold #quick button:enabled,
+.bold .field {
+  box-shadow: inset 0 0 0 1px var(--ink);
+}
+.bold .price,
+.bold :is(main, footer, dialog:not(#guest)) strong {
+  font-weight: 750;
+  letter-spacing: 0;
+}
+.bold #guest h2 {
+  font-family: var(--serif);
+  font-weight: 700;
+  letter-spacing: 0.15em;
+}
+@media (min-width: 901px) {
+  main {
+    gap: 0;
+    grid-template-columns: minmax(0, 1.35fr) minmax(415px, 1fr);
+  }
+  .book,
+  .desk {
+    padding: 0;
+  }
+  .desk {
+    padding-right: 3vw;
+  }
+  .bar {
+    margin-block: 1.25rem;
+  }
+  #host {
+    border-left: 1px solid var(--rule);
+  }
+  #host .ticket {
+    padding-right: 0;
+  }
+  #catalog {
+    padding-top: 4px;
+  }
+  #catalog .choice > button:first-child {
+    min-height: clamp(3.55rem, 7dvh, 5.3rem);
+  }
+}
+@media (max-width: 900px) {
+  body {
+    padding: 0;
+    height: 100dvh;
+    display: flex;
+    flex-direction: column;
+  }
+  header,
+  main,
+  footer {
+    width: min(100%, 640px);
+    margin: 0 auto;
+  }
+  header {
+    flex: none;
+    padding: 0.52rem 4%;
+    gap: 0.3rem;
+    border: none;
+  }
+  h1,
+  .large h1,
+  .bold h1 {
+    font-size: clamp(1.11rem, 5.3vw, 1.52rem);
+    white-space: nowrap;
+  }
+  .bold h1 {
+    font-size: clamp(1rem, 4.65vw, 1.35rem);
+  }
+  #scale,
+  .large #scale {
+    font-size: 0;
+  }
+  #scale span {
+    font-size: 1.14rem;
+    margin: 0;
+  }
+  .modes button {
+    padding-inline: 0.56rem;
+    font-size: 0.88rem;
+  }
+  main {
+    flex: 1;
+    min-height: 0;
+  }
+  .desk,
+  .book {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    height: 100%;
+  }
+  .bar {
+    margin: 0 4% 0.75rem;
+    flex: none;
+  }
+  .bar,
+  .book,
+  nav,
+  #selection {
+    background: var(--page);
+  }
+  .book {
+    padding: 0;
+    flex: 1;
+  }
+  nav {
+    padding: 0 4%;
+    border-top: 1px solid var(--rule);
+  }
+  nav button {
+    min-height: 3.16rem;
+    padding: 0 0.2em;
+  }
+  #finder {
+    margin: 0.55rem 4% 0;
+  }
+  #catalog {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 0.25rem 4% 0.65rem;
+    scrollbar-width: thin;
+    overscroll-behavior: contain;
+  }
+  .choice > button:first-child,
+  .large .choice > button:first-child {
+    min-height: 3.75rem;
+    font-size: 1.08rem;
+    padding: 0.42rem 0.2rem;
+    gap: 0.5em;
+  }
+  .price {
+    font-size: 1.17rem;
+  }
+  .why {
+    font-size: 0.8rem;
+  }
+  .mark {
+    width: 1.8rem;
+    height: 1.8rem;
+  }
+  #selection {
+    display: block;
+    flex: none;
+    padding: 0.35rem 4% 0;
+    border-top: 1px solid var(--rule);
+    background: linear-gradient(180deg, #f3f6ee, var(--page));
+  }
+  .bold #selection {
+    background: #f2f5f4;
+    box-shadow: 0 -2px var(--ink);
+  }
+  #who {
+    font-size: 1.08rem;
+    letter-spacing: 0.04em;
+  }
+  #undo {
+    font-size: 0.92rem;
+    color: var(--pine);
+  }
+  #undo:disabled {
+    color: var(--muted);
+  }
+  #chosen {
+    overflow: auto;
+    max-height: 23dvh;
+    scrollbar-width: thin;
+  }
+  .picked {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-weight: var(--weight);
+    min-height: 3rem;
+    font-size: 1rem;
+  }
+  .picked b {
+    margin-left: auto;
+    font: 650 1.1rem var(--num);
+    white-space: nowrap;
+  }
+  .picked small {
+    display: block;
+    color: var(--gold);
+    font-size: 0.83rem;
+  }
+  .picked [data-reduce] {
+    font-size: 1.42rem;
+    color: var(--pine);
+    flex: none;
+  }
+  .picked [data-target] {
+    text-decoration: underline;
+    text-underline-offset: 0.3em;
+  }
+  #chosen p {
+    margin: 0.45em 0 0.85em;
+    color: var(--muted);
+  }
+  .tools,
+  .large .tools {
+    margin: 0;
+  }
+
+  #note {
+    display: none;
+  }
+  footer,
+  .large footer {
+    position: static;
+    display: grid;
+    grid-template-columns: 1fr 1.24fr;
+    padding: 0.6rem 4% calc(0.85rem + env(safe-area-inset-bottom));
+    gap: 0.6rem 0.7rem;
+    box-shadow: none;
+    border-color: var(--rule);
+    flex: none;
+  }
+  footer .amount,
+  .large footer .amount {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    grid-column: 1/-1;
+    gap: 0.4rem;
+  }
+  #count {
+    font-size: 1rem;
+    font-weight: 600;
+  }
+  #count:after {
+    content: "　合計（税込）";
+    font-size: 0.85em;
+    font-weight: 500;
+  }
+  footer strong {
+    font-size: 2.12rem;
+  }
+  #open,
+  #preview,
+  .large #open,
+  .large #preview {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0;
+    min-height: 3.38rem;
+    border-radius: var(--radius);
+    font-size: 1rem;
+  }
+  #preview {
+    background: var(--tint);
+  }
+  #preview svg {
+    width: 1.18rem;
+  }
+  .bold #preview {
+    background: white;
+    box-shadow: inset 0 0 0 2px var(--ink);
+  }
+  .bold footer {
+    border-color: var(--ink);
+  }
+  .bold #open:enabled {
+    background: var(--ink);
+  }
+  #catalog button:focus-visible,
+  #chosen button:focus-visible {
+    outline-offset: -3px;
+  }
+}
+@media (max-width: 380px) {
+  .large header {
+    flex-wrap: nowrap;
+  }
+  .large h1,
+  .large.bold h1 {
+    font-size: 0.92rem;
+  }
+  .large h1 svg {
+    display: none;
+  }
+  .large #preview,
+  .large #open {
+    font-size: 0.9rem;
+  }
+  .large #preview svg {
+    display: none;
+  }
+  .large .modes button {
+    padding: 0 0.25rem;
+    font-size: 0.8rem;
+  }
+  .large #who {
+    font-size: 0.97rem;
+  }
+  .large #count {
+    font-size: 0.82rem;
+  }
+  .large footer strong {
+    font-size: 1.7rem;
+  }
+}
+@media (max-width: 900px) and (max-height: 730px) {
+  body {
+    height: auto;
+    padding-bottom: calc(8rem + env(safe-area-inset-bottom));
+  }
+  .book,
+  .desk,
+  main {
+    display: block;
+  }
+  #catalog,
+  #chosen {
+    overflow: visible;
+    max-height: none;
+  }
+  footer,
+  .large footer {
+    position: fixed;
+  }
+}
+@media (min-width: 901px) {
+  #bill {
+    margin-right: 0;
+  }
+}
+@media (max-width: 900px) {
+  #preview {
+    margin: 0;
+  }
+  .picked > div {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .picked b {
+    margin-left: auto;
+  }
+  .modes button,
+  .bar button,
+  nav button {
+    transition: none;
+  }
+  .modes button[aria-pressed="true"]:hover {
+    color: white;
+  }
+  #selection .picked + .picked {
+    border-top: 1px dotted var(--rule);
+  }
+}
+
+#guest {
+  --muted: #52665d;
+  --ink: #163835;
+  --gold: #895423;
+  --pine: #18574d;
+  --page: #fffef9;
+}
+#guest #due {
+  font-weight: 700;
+  letter-spacing: -0.035em;
+}
+#guest .paper h2 {
+  font-family: var(--serif);
+  font-weight: 700;
+  letter-spacing: 0.15em;
+}
+#chosen button[data-reduce] {
+  border-radius: 50%;
+  color: var(--pine);
+}
+#chosen .picked b {
+  font-variant-numeric: tabular-nums;
+}
+#people button#remove-current:hover {
+  color: #913e29;
+  background: #f5e3d9;
+}
+#selection #undo {
+  min-width: 44px;
+}
+@media (max-width: 900px) {
+  #catalog {
+    background:
+      linear-gradient(var(--page), var(--page)) bottom / 100% 18px local,
+      linear-gradient(transparent, #17372914) bottom / 100% 18px scroll;
+    background-repeat: no-repeat;
+  }
+  #chosen {
+    scrollbar-color: #73978a transparent;
+  }
+  #selection:has(#chosen p) #who {
+    font-size: 1rem;
+  }
+}
+@media (min-width: 901px) {
+  .tools {
+    min-height: 3.6rem;
+    align-items: center;
+  }
+  .tools .note {
+    font-size: 0.86rem;
+  }
+  .tools #undo {
+    align-self: center;
+  }
+}

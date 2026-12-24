@@ -49,7 +49,15 @@ function quote({ id, q }) {
       i === 0 && offer
         ? offer + "セット割引　" + yen(price) + " → " + yen(cost)
         : "";
-    return [{ name: name + (q[i] > 1 ? " × " + q[i] : ""), cost, reason }];
+    return [
+      {
+        id: i,
+        offer,
+        name: name + (q[i] > 1 ? " × " + q[i] : ""),
+        cost,
+        reason,
+      },
+    ];
   });
   return { id, rows, sum: rows.reduce((sum, r) => sum + r.cost, 0) };
 }
@@ -171,6 +179,7 @@ function render() {
     )
     .join("");
   window.folio?.refresh(bills, active);
+  window.renderSelection?.(selected, active);
   $("#undo").disabled = !stack.length;
   $("#undo").textContent = stack.at(-1)?.paid ? "前の会計を取消" : "↶ 元に戻す";
   $("#scope").hidden = filled.length < 2 || !active.sum;
@@ -248,11 +257,13 @@ $("#bill").onclick = (e) => {
 $("#menu").onclick = (e) => {
   const btn = e.target.closest("button");
   if (!btn) return;
-  const i = +btn.dataset.id,
-    q = current().q,
-    minus = btn.classList.contains("minus");
+  changeItem(+btn.dataset.id, { minus: btn.classList.contains("minus") });
+};
+function changeItem(i, { minus, source = "menu" }) {
+  const q = current().q;
   if (i === 11 && !quote(current()).sum) {
     $("#note").textContent = "施術か商品を選んでから割引を使えます。";
+    if ($("#chosen p")) $("#chosen p").textContent = $("#note").textContent;
     return;
   }
   remember();
@@ -261,12 +272,13 @@ $("#menu").onclick = (e) => {
   if (!Object.keys(q).some((k) => k !== "11" && q[k])) q[11] = 0;
   if (!quote(current()).sum) state.all = false;
   update();
+  if (source === "selection") return;
   const row = $('[data-id="' + i + '"]');
   const focusTarget = row
     ? (minus && row.nextElementSibling) || row
     : $("nav [aria-pressed=true]");
   focusTarget.focus({ preventScroll: true });
-};
+}
 Array.from($("nav").children).forEach(
   (b, j) =>
     (b.onclick = () => {
