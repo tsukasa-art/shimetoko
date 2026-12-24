@@ -38,21 +38,26 @@ async function verify(engine) {
         s + " outside " + container,
       );
     };
-    await page.goto(new URL("compare.html", url).href);
-    for (const [i, mode] of ["square", "bold"].entries()) {
-      const frame = page.frameLocator("iframe").nth(i);
-      await frame
-        .locator("html." + mode + " #" + mode + '[aria-pressed="true"]')
-        .waitFor();
+    for (const legacy of ["colors.html", "compare.html"]) {
+      await page.goto(new URL(legacy, url).href);
+      await page.waitForURL(url);
     }
-    await page.goto(url + "?trial");
+    for (const link of ["?trial&palette=berry", "#bold", "?square", ""]) {
+      await page.goto(url + link);
+      assert.equal(await page.locator("header button").count(), 1);
+      assert(await page.isVisible("#scale"));
+      assert.equal(
+        await page
+          .locator("#open")
+          .evaluate((el) => getComputedStyle(el).backgroundColor),
+        "rgb(0, 102, 94)",
+      );
+    }
+    await page.evaluate(() => document.fonts.ready);
     await tap("nav button:last-child");
     const position = await box(plus(12));
     await tap(plus(12));
-    await tap("#bold");
     await total("¥10,400");
-    await tap("#refined");
-    assert(await page.locator("html.refined #refined").isVisible());
     assert.deepEqual(await box(plus(12)), position);
     await tap(plus(12));
     await total("¥11,400");
@@ -63,17 +68,24 @@ async function verify(engine) {
     await tap("#next");
     await total("¥1,000");
     await reset();
-    assert(await page.locator("html.square #square").isVisible());
-    await tap("nav button:last-child");
-    await tap(add(12));
-    await tap("#bold");
-    await total("¥10,400");
-    await tap("#square");
-    await total("¥10,400");
-    await tap("#undo");
-    await tap("nav button:first-child");
     await page.setViewportSize({ width: 320, height: 568 });
     await tap("#scale");
+    assert(
+      await page
+        .locator("header")
+        .evaluate((el) => el.scrollWidth <= el.clientWidth),
+    );
+    await tap("#preview");
+    await check("#due", "¥9,400");
+    assert.equal(await page.locator("#detail button").count(), 0);
+    assert(
+      await page
+        .locator("#guest")
+        .evaluate((el) => el.scrollWidth <= el.clientWidth),
+    );
+    await tap("#back");
+    const firstRow = await box("#chosen .picked:first-child");
+    assert(firstRow.y + firstRow.height <= (await box("footer")).y + 1);
     const clear = await box("#clear-selection");
     const undo = await box("#undo");
     assert(Math.abs(clear.y - undo.y) < 3);
@@ -176,7 +188,7 @@ async function verify(engine) {
     await tap('[data-yen="10000"]');
     await check("#value", "¥600");
     await page.setViewportSize({ width: 1512, height: 852 });
-    await page.goto(url + "#bold");
+    await reset();
     await tap('[data-person="2"]');
     await tap("nav button:last-child");
     for (const id of [12, 13, 13, 13, 17, 17]) await tap(add(id));

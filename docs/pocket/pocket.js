@@ -1,4 +1,3 @@
-// 比較中も同じ伝票、会計対象、選択カテゴリを保つ。
 // 数量が0でも増減の場所を確保する。表示名はデモの固定カタログから取得。
 window.productControls = (id, name, price, n) => `
  <div class="choice product-row ${n ? "chosen" : ""}">
@@ -60,7 +59,7 @@ window.renderSelection = (selected, active, change) => {
             '<div class="picked"><div>' +
             row.name +
             (row.reason
-              ? "<small>" + row.offer + "セット割引適用</small>"
+              ? "<small>" + row.offer + "セット割引</small>"
               : "") +
             "</div><b>" +
             yen(row.cost) +
@@ -107,23 +106,6 @@ document.addEventListener("DOMContentLoaded", () => {
   };
   placeUndo();
   narrow.addEventListener("change", placeUndo);
-  const params = new URLSearchParams(location.search);
-  const trial = params.has("trial");
-  if (trial) {
-    document.documentElement.dataset.palette = params.get("palette") || "sea";
-    $("#square").textContent = "簡素";
-    $("#square").id = "refined";
-  }
-  const style = (mode) => {
-    document.documentElement.classList.toggle("refined", mode === "refined");
-    document.documentElement.classList.toggle("bold", mode !== "square");
-    document.documentElement.classList.toggle("square", mode === "square");
-    for (const button of $(".modes").children)
-      button.setAttribute("aria-pressed", button.id === mode);
-  };
-  style(location.hash === "#bold" ? "bold" : trial ? "refined" : "square");
-  for (const button of $(".modes").children)
-    button.onclick = () => style(button.id);
   $("#chosen").onclick = (e) => {
     const b = e.target.closest("button");
     if (!b || b.id === "clear-selection") return;

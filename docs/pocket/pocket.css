@@ -1,23 +1,20 @@
-/* 同じ伝票と操作位置で書体・面・境界だけを比較する。 */
 :root {
-  --page: #fffef9;
-  --ink: #12362f;
-  --muted: #52665d;
-  --pine: #155646;
-  --tint: #ecf3ec;
-  --rule: #c5d1c6;
+  --page: #fffdf9;
+  --ink: #172f33;
+  --pine: #00665e;
+  --muted: #505b5b;
+  --gold: #87451f;
+  --tint: #d7f0e9;
+  --rule: #c7cdc5;
+  --line: #dee1d9;
   --weight: 500;
-  --radius: 12px;
-}
-:root.bold {
-  --page: #fff;
-  --ink: #111e20;
-  --pine: #073937;
-  --muted: #303e3f;
-  --tint: #d9f0e7;
-  --rule: #657774;
-  --weight: 700;
-  --radius: 3px;
+  --radius: 2px;
+  --num: system-ui, "Helvetica Neue", sans-serif;
+  --key: #e7ecea;
+  --customer: #164c51;
+  --category: #ffdfbd;
+  --paper: #f5efe6;
+  --copper: #a9572a;
 }
 body,
 body:before {
@@ -29,41 +26,6 @@ body:before {
 header {
   gap: 0.65rem;
   border-bottom: 1px solid var(--rule);
-}
-.modes {
-  display: flex;
-  align-items: center;
-  margin-left: auto;
-}
-.modes button {
-  position: relative;
-  z-index: 0;
-  color: var(--muted);
-  padding-inline: 0.75em;
-  font-size: 0.94rem;
-  min-height: 44px;
-}
-.modes button:before {
-  content: "";
-  position: absolute;
-  inset: 5px 0;
-  background: var(--tint);
-  z-index: -1;
-}
-.modes button:first-child:before {
-  border-radius: var(--radius) 0 0 var(--radius);
-}
-.modes button:last-child:before {
-  border-radius: 0 var(--radius) var(--radius) 0;
-}
-.modes [aria-pressed="true"] {
-  color: white;
-}
-.modes [aria-pressed="true"]:before {
-  background: var(--pine);
-}
-#scale {
-  margin: 0;
 }
 .book,
 .ticket {
@@ -85,11 +47,11 @@ header {
 }
 #people [aria-pressed="true"],
 #people #remove-current {
-  background: var(--tint);
+  background: var(--customer);
+  color: white;
 }
 #people [aria-pressed="true"] {
   border-radius: var(--radius) 0 0 var(--radius);
-  box-shadow: inset 3px 0 0 var(--pine);
 }
 #people #remove-current {
   border-radius: 0 var(--radius) var(--radius) 0;
@@ -104,11 +66,12 @@ nav [aria-pressed="true"] {
   border-radius: 0;
   background: transparent;
   color: var(--muted);
-  font-weight: 550;
+  font-weight: 600;
 }
 nav [aria-pressed="true"] {
-  color: var(--pine);
-  box-shadow: inset 0 -3px var(--pine);
+  color: var(--ink);
+  background: var(--category);
+  box-shadow: inset 0 -3px var(--copper);
   font-weight: 750;
 }
 .choice {
@@ -117,14 +80,12 @@ nav [aria-pressed="true"] {
 .choice > button:first-child {
   font-weight: var(--weight);
 }
+.choice.chosen {
+  background: var(--tint);
+  border-color: var(--page);
+}
 .chosen .name {
-  font-weight: 700;
-}
-.chosen .mark {
-  background: var(--pine);
-}
-.price {
-  font-weight: var(--weight);
+  font-weight: 600;
 }
 .action,
 .summary,
@@ -134,58 +95,6 @@ nav [aria-pressed="true"] {
 .field,
 #quick button {
   border-radius: var(--radius);
-}
-.bold h2,
-.bold h1 {
-  font-family: "Hiragino Sans", system-ui, sans-serif;
-  font-weight: 800;
-  letter-spacing: 0;
-}
-.bold h1 {
-  font-size: 1.65rem;
-}
-.bold .choice {
-  border-bottom-color: var(--rule);
-}
-.bold .mark {
-  background: transparent;
-  border: 2px solid var(--ink);
-  border-radius: 3px;
-  color: var(--ink);
-}
-.bold .chosen .mark {
-  background: var(--pine);
-  color: white;
-}
-.bold .chosen {
-  background: var(--tint);
-}
-.bold nav [aria-pressed="true"] {
-  background: var(--pine);
-  color: white;
-}
-.bold #people [aria-pressed="true"],
-.bold #people #remove-current {
-  color: white;
-  background: var(--ink);
-}
-.bold .summary {
-  box-shadow: inset 0 0 0 2px var(--ink);
-  background: var(--page);
-}
-.bold #quick button:enabled,
-.bold .field {
-  box-shadow: inset 0 0 0 1px var(--ink);
-}
-.bold .price,
-.bold :is(main, footer, dialog:not(#guest)) strong {
-  font-weight: 750;
-  letter-spacing: 0;
-}
-.bold #guest h2 {
-  font-family: var(--serif);
-  font-weight: 700;
-  letter-spacing: 0.15em;
 }
 @media (min-width: 901px) {
   main {
@@ -235,27 +144,6 @@ nav [aria-pressed="true"] {
     gap: 0.3rem;
     border: none;
   }
-  h1,
-  .large h1,
-  .bold h1 {
-    font-size: clamp(1.11rem, 5.3vw, 1.52rem);
-    white-space: nowrap;
-  }
-  .bold h1 {
-    font-size: clamp(1rem, 4.65vw, 1.35rem);
-  }
-  #scale,
-  .large #scale {
-    font-size: 0;
-  }
-  #scale span {
-    font-size: 1.14rem;
-    margin: 0;
-  }
-  .modes button {
-    padding-inline: 0.56rem;
-    font-size: 0.88rem;
-  }
   /* 低い画面でも一覧内でスクロールし、最低限の操作領域だけ確保する。 */
   main,
   .desk,
@@ -293,8 +181,9 @@ nav [aria-pressed="true"] {
   }
   #catalog {
     height: 0;
-    flex: 1 0 7rem;
-    min-height: 7rem;
+    --list-min: clamp(4.5rem, calc(100dvh - 24rem), 7rem);
+    flex: 1 0 var(--list-min);
+    min-height: var(--list-min);
     overflow-y: auto;
     padding: 0.25rem 4% 0.65rem;
     scrollbar-width: thin;
@@ -322,11 +211,7 @@ nav [aria-pressed="true"] {
     flex: none;
     padding: 0.35rem 4% 0;
     border-top: 1px solid var(--rule);
-    background: linear-gradient(180deg, #f3f6ee, var(--page));
-  }
-  .bold #selection {
-    background: #f2f5f4;
-    box-shadow: 0 -2px var(--ink);
+    background: var(--paper);
   }
   #who {
     font-size: 1.08rem;
@@ -439,16 +324,6 @@ nav [aria-pressed="true"] {
   #preview svg {
     width: 1.18rem;
   }
-  .bold #preview {
-    background: white;
-    box-shadow: inset 0 0 0 2px var(--ink);
-  }
-  .bold footer {
-    border-color: var(--ink);
-  }
-  .bold #open:enabled {
-    background: var(--ink);
-  }
   #catalog button:focus-visible,
   #chosen button:focus-visible {
     outline-offset: -3px;
@@ -458,23 +333,12 @@ nav [aria-pressed="true"] {
   .large header {
     flex-wrap: nowrap;
   }
-  .large h1,
-  .large.bold h1 {
-    font-size: 0.92rem;
-  }
-  .large h1 svg {
-    display: none;
-  }
   .large #preview,
   .large #open {
     font-size: 0.9rem;
   }
   .large #preview svg {
     display: none;
-  }
-  .large .modes button {
-    padding: 0 0.25rem;
-    font-size: 0.8rem;
   }
   .large #who {
     font-size: 0.97rem;
@@ -502,34 +366,6 @@ nav [aria-pressed="true"] {
   .picked b {
     margin-left: auto;
   }
-  .modes button,
-  .bar button,
-  nav button {
-    transition: none;
-  }
-  .modes button[aria-pressed="true"]:hover {
-    color: white;
-  }
-  #selection .picked + .picked {
-    border-top: 1px dotted var(--rule);
-  }
-}
-
-#guest {
-  --muted: #52665d;
-  --ink: #163835;
-  --gold: #895423;
-  --pine: #18574d;
-  --page: #fffef9;
-}
-#guest #due {
-  font-weight: 700;
-  letter-spacing: -0.035em;
-}
-#guest .paper h2 {
-  font-family: var(--serif);
-  font-weight: 700;
-  letter-spacing: 0.15em;
 }
 #chosen button[data-reduce] {
   border-radius: 50%;
@@ -679,4 +515,214 @@ nav [aria-pressed="true"] {
   .large #selection #undo {
     font-size: 0.82rem;
   }
+}
+
+/* 入力と会計の状態 */
+:root .mark {
+  background: var(--key);
+  border: none;
+  border-radius: var(--radius);
+}
+:root .chosen .mark {
+  background: var(--pine);
+  color: white;
+}
+:root .product-row:not(.chosen) .units {
+  visibility: hidden;
+}
+/* 連打で減算が加算に変わらないよう、無効なボタンの領域は残す。 */
+:root .product-row .minus:disabled {
+  opacity: 0;
+}
+:root :is(.price, .line b, .picked b, strong, #cash, #quick button) {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+:root .price,
+:root .line b,
+:root .picked b {
+  font-weight: 600;
+}
+:root #who,
+:root .head h2 {
+  font-weight: 650;
+  letter-spacing: 0;
+}
+:root footer {
+  border-color: transparent;
+}
+:root #preview,
+:root #quick button:enabled {
+  box-shadow: none;
+  background: var(--key);
+  color: var(--ink);
+  border-color: transparent;
+}
+:root #preview:enabled,
+:root #list span {
+  color: var(--pine);
+  background: var(--key);
+}
+:root #people [aria-pressed="false"],
+:root #scope [aria-pressed="false"] {
+  color: var(--muted);
+}
+:root :is(#open, #confirm, #quick button):disabled {
+  background: #eeefec;
+  color: #596360;
+  border-color: transparent;
+}
+:root #bill .sub {
+  color: var(--customer);
+}
+:root #quick button:enabled {
+  background: var(--tint);
+  color: var(--pine);
+  border-color: var(--pine);
+}
+:root #quick button:disabled {
+  background: transparent;
+}
+:root #preview:disabled {
+  color: var(--muted);
+}
+:root #scope {
+  background: var(--key);
+}
+:root #scope [aria-pressed="true"] {
+  background: var(--pine);
+  color: white;
+  box-shadow: none;
+}
+:root .summary {
+  box-shadow: none;
+  background: var(--paper);
+  color: var(--ink);
+}
+:root :is(#open, #confirm):enabled {
+  color: white;
+  background: var(--pine);
+}
+:root :is(#open, #confirm):enabled:active {
+  background: var(--customer);
+}
+:root #quick button:enabled:active {
+  color: white;
+  background: var(--pine);
+}
+:root #preview:enabled:active {
+  background: var(--tint);
+}
+
+/* 画面の幅に合わせて、文字サイズの操作はラベルを優先する。 */
+h1,
+.head h2,
+#who {
+  font-family: "Hiragino Sans", system-ui, sans-serif;
+}
+h1 {
+  font-size: 1.65rem;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+}
+h1 svg,
+.crest svg {
+  color: var(--copper);
+}
+#scale {
+  white-space: nowrap;
+  color: var(--pine);
+}
+@media (max-width: 900px) {
+  h1,
+  .large h1 {
+    font-size: clamp(1.08rem, 5vw, 1.45rem);
+    white-space: nowrap;
+  }
+  #scale,
+  .large #scale {
+    font-size: clamp(14px, 3.8vw, 17px);
+  }
+}
+@media (max-width: 365px) {
+  #scale span {
+    display: none;
+  }
+  h1,
+  .large h1 {
+    font-size: 17px;
+  }
+}
+#catalog .choice:not(.product-row) > button:first-child {
+  padding-inline: 0.48rem;
+}
+#catalog .choice:not(.product-row) .price {
+  font-size: 1.12rem;
+  letter-spacing: 0;
+}
+#mobileTotal,
+#total,
+#value,
+#due {
+  letter-spacing: -0.015em;
+  font-weight: 700;
+}
+#count::after {
+  color: var(--muted);
+}
+#people button,
+nav button,
+#scope button,
+.action,
+#catalog button {
+  transition: none;
+}
+#catalog .choice > button:enabled:active,
+#chosen button:enabled:active {
+  background: #c6e5dd;
+}
+#catalog .choice > button:active .mark {
+  background: var(--customer);
+  color: white;
+}
+#guest,
+#guest::backdrop,
+#back {
+  background: var(--customer);
+}
+#guest .paper {
+  background: var(--page);
+  border-color: var(--category);
+}
+#guest .paper::after,
+#detail::before {
+  content: none;
+}
+#guest #title {
+  font-family: var(--serif);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+}
+#guest #due {
+  color: var(--customer);
+}
+#detail {
+  border-block: 1px solid var(--rule);
+  padding-block: 1rem;
+}
+#detail .line {
+  gap: 0.75rem;
+  margin-block: 0.65em;
+}
+#detail .line b {
+  font-weight: 650;
+}
+#detail .reason {
+  color: var(--gold);
+  font-weight: 500;
+}
+#detail .sub {
+  color: var(--pine);
+}
+#detail section + section {
+  border-top: 1px solid var(--line);
 }
