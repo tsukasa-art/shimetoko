@@ -7,6 +7,7 @@
     <base href="../folio/" />
     <link rel="stylesheet" href="folio.css" />
     <link rel="stylesheet" href="../pocket/pocket.css" />
+    <link rel="stylesheet" href="../pocket/reflow.css" />
     <script defer src="../pocket/pocket.js"></script>
     <script defer src="desk.js"></script>
     <script defer src="../atelier/atelier.js"></script>
@@ -50,6 +51,7 @@
         </div>
         <div class="book">
           <h2 id="services" class="sr">施術と商品</h2>
+          <button type="button" class="jump" id="to-selection">明細へ ↓</button>
           <nav aria-label="メニューの絞り込み">
             <button aria-pressed="true">定番</button
             ><button aria-pressed="false">カット</button>
@@ -62,6 +64,7 @@
               <input
                 id="query"
                 type="search"
+                enterkeyhint="search"
                 placeholder="商品名・JANコード"
                 aria-label="商品名・JANコード"
                 autocomplete="off"
@@ -90,6 +93,9 @@
             <button id="more" hidden>さらに表示</button>
           </div>
           <section id="selection" aria-label="選択中の明細">
+            <button type="button" class="jump" id="to-menu">
+              メニューへ ↑
+            </button>
             <div class="between">
               <h2 id="who"></h2>
             </div>
@@ -143,6 +149,7 @@
                 >¥<input
                   type="text"
                   inputmode="numeric"
+                  enterkeyhint="done"
                   autocomplete="off"
                   maxlength="9"
                   placeholder="金額"
@@ -159,12 +166,13 @@
                 </button></span
               >
             </div>
+            <button type="button" id="finish-input">入力を終える</button>
             <div id="quick">
               <button type="button" data-yen="exact">ちょうど</button
               ><button type="button" data-yen="5000">5,000円</button
               ><button type="button" data-yen="10000">10,000円</button>
             </div>
-            <div class="between" id="balance">
+            <div class="between" id="balance" tabindex="-1">
               <span id="label">お釣り</span><strong id="value">—</strong>
             </div>
             <button class="action" id="confirm">会計を確定</button>

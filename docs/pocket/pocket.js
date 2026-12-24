@@ -58,9 +58,7 @@ window.renderSelection = (selected, active, change) => {
           (row) =>
             '<div class="picked"><div>' +
             row.name +
-            (row.reason
-              ? "<small>" + row.offer + "セット割引</small>"
-              : "") +
+            (row.reason ? "<small>" + row.offer + "セット割引</small>" : "") +
             "</div><b>" +
             yen(row.cost) +
             '</b><button data-reduce="' +
@@ -100,6 +98,30 @@ window.renderSelection = (selected, active, change) => {
   }
 };
 document.addEventListener("DOMContentLoaded", () => {
+  // 金額入力を終える操作と会計確定を分ける。変換中の Enter は IME に任せる。
+  const finishInput = () => {
+    cash.blur();
+    $("#balance").focus({ preventScroll: true });
+    $("#confirm").scrollIntoView({ block: "nearest" });
+  };
+  const finish = $("#finish-input");
+  finish.onpointerdown = (event) => event.preventDefault();
+  finish.onclick = finishInput;
+  for (const field of [cash, $("#query")]) {
+    field.addEventListener("keydown", (event) => {
+      if (event.key !== "Enter" || event.isComposing || event.keyCode === 229)
+        return;
+      event.preventDefault();
+      if (field === cash) finishInput();
+      else field.blur();
+    });
+  }
+  const jumpTo = (target) => {
+    target.focus({ preventScroll: true });
+    target.scrollIntoView({ block: "start" });
+  };
+  $("#to-selection").onclick = () => jumpTo($("#to-menu"));
+  $("#to-menu").onclick = () => jumpTo($('nav [aria-pressed="true"]'));
   const placeUndo = () => {
     const controls = narrow.matches ? $("#selection .between") : $(".tools");
     controls.append($("#undo"));

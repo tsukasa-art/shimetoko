@@ -209,6 +209,73 @@ async function verify(engine) {
     await tap("#show");
     assert(!(await page.innerText("#detail")).includes("クリア"));
     await tap("#back");
+    for (const [width, height, size] of [
+      [382, 580, 125],
+      [320, 568, 200],
+      [393, 852, 200],
+    ]) {
+      await page.setViewportSize({ width, height });
+      await reset();
+      if (size === 125) await tap("#scale");
+      else
+        await page.addStyleTag({
+          content: "html:root {font-size:200%!important}",
+        });
+      const fit = async (selector) => {
+        const errors = await page.evaluate((selector) => {
+          const bad = [];
+          if (document.documentElement.scrollWidth > innerWidth)
+            bad.push("page");
+          for (const el of document.querySelectorAll(selector)) {
+            if (!el.clientWidth) continue;
+            if (el.scrollWidth > el.clientWidth + 1)
+              bad.push(el.id || el.className);
+            if (el.matches("#mobileTotal,#total,#due,#value")) {
+              const range = document.createRange();
+              range.selectNodeContents(el);
+              if (
+                range.getBoundingClientRect().height >
+                1.5 * parseFloat(getComputedStyle(el).fontSize)
+              )
+                bad.push(el.id + " wrapped");
+            }
+          }
+          return bad;
+        }, selector);
+        assert.deepEqual(errors, [], width + "px " + size + "% " + errors);
+      };
+      await fit("header,#people,nav,.choice,#mobileTotal,footer");
+      if (size === 200) {
+        await tap("#to-selection");
+        assert(await page.locator("#to-menu:focus").count());
+        await tap("#to-menu");
+        assert(await page.locator('nav [aria-pressed="true"]:focus').count());
+      }
+      await tap("nav button:last-child");
+      await page.fill("#query", "2000000000015");
+      await page.press("#query", "Enter");
+      assert(!(await page.locator("#query:focus").count()));
+      await tap(plus(12));
+      await total("¥10,400");
+      await fit("#catalog,.product-row,#mobileTotal");
+      await tap("#preview");
+      await fit("#guest,#due,#detail,.line");
+      await tap("#back");
+      await tap("#open");
+      await tap("#all");
+      await check("#total", "¥11,400");
+      await page.fill("#cash", "12000");
+      await tap("#finish-input");
+      await check("#value", "¥600");
+      await fit(".ticket,#scope,#total,#quick,#value");
+      await page.fill("#cash", "13000");
+      await page.press("#cash", "Enter");
+      await check("#value", "¥1,600");
+      assert(await page.isVisible("#confirm"));
+      await tap("#confirm");
+      await tap("#next");
+      await total("¥0");
+    }
     console.log(engine.name(), "OK", tops);
   } finally {
     await browser.close();
