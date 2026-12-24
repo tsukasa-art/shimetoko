@@ -46,12 +46,18 @@ document.addEventListener("DOMContentLoaded", () => {
   };
   placeUndo();
   narrow.addEventListener("change", placeUndo);
+  const compareSquare = new URLSearchParams(location.search).has("square");
+  if (compareSquare) {
+    $("#soft").textContent = "角形";
+    $("#soft").id = "square";
+  }
   const style = (mode) => {
     document.documentElement.classList.toggle("bold", mode === "bold");
+    document.documentElement.classList.toggle("square", mode === "square");
     for (const button of $(".modes").children)
       button.setAttribute("aria-pressed", button.id === mode);
   };
-  style(location.hash === "#bold" ? "bold" : "soft");
+  style(location.hash === "#bold" ? "bold" : compareSquare ? "square" : "soft");
   for (const button of $(".modes").children)
     button.onclick = () => style(button.id);
   $("#chosen").onclick = (e) => {
