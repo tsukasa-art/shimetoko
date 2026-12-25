@@ -1,6 +1,6 @@
 # しめとこ。 · SHIMETOKO
 
-[日本語](README.md) · [Development notes in Japanese](docs/development.md) · [Earlier Salon Register demo](legacy/README.en.md)
+[日本語](README.md) · [Development notes](docs/development.md) · [Design history in Japanese](docs/README.md) · [Earlier Salon Register demo](legacy/README.en.md)
 
 I started by building a register for my mother's hair salon. Two moments shaped this checkout demo. A customer wants to see how a discount changed the bill. The person at the register needs to correct a tap without entering the whole order again. Both can use the same phone.
 
@@ -23,7 +23,7 @@ npm run dev
 
 ## Try a checkout
 
-1. Select **明細を見せる** to show the customer how the haircut discount brings the total to **¥9,400**. Tap **レジへ戻る** to return.
+1. Select **明細を見せる** to show the customer how the haircut discount brings the total to **¥9,400**. Tap **レジに戻る** to return.
 2. Open **お会計** on mobile. Choose **2名まとめて** to include the second customer's shampoo for a total of **¥10,400**. Switch back to **この方だけ** to keep the two orders separate.
 3. Choose **10,000円**, check the **¥600** change and confirm. Select **会計を取り消して修正** to reopen the order with its items intact.
 

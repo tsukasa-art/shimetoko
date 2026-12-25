@@ -51,9 +51,17 @@ async function verify(engine) {
     const focused = async (selector) =>
       page.locator(selector + ":focus").waitFor();
     const button = (name) => page.getByRole("button", { name, exact: true });
+    const titleOutline = () =>
+      page.locator("#title").evaluate((el) => getComputedStyle(el).outlineStyle);
     await tap("#preview");
     await focused("#title");
+    assert.equal(await titleOutline(), "none");
     await tap("#back");
+    await focused("#preview");
+    await page.keyboard.press("Enter");
+    await focused("#title");
+    assert.notEqual(await titleOutline(), "none");
+    await page.keyboard.press("Escape");
     await focused("#preview");
     await tap("#open");
     await button("この方だけ、お客様 1、¥9,400").waitFor();

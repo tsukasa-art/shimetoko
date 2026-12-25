@@ -13,7 +13,7 @@ type Props = {
   checkout: DialogControl;
   opener: React.RefObject<HTMLButtonElement | null>;
   resume: React.RefObject<boolean>;
-  showGuest: (source: HTMLButtonElement) => void;
+  showGuest: React.MouseEventHandler<HTMLButtonElement>;
   state: Register;
   summary: Summary;
   send: React.Dispatch<Action>;
@@ -120,7 +120,7 @@ export function Ticket({
           ref={showBill}
           hidden={done}
           disabled={!total}
-          onClick={(e) => showGuest(e.currentTarget)}
+          onClick={showGuest}
         >
           <Eye />
           明細を見せる

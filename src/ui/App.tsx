@@ -28,6 +28,11 @@ export function App() {
   const openCheckout = useRef<HTMLButtonElement>(null);
   const resumeCheckout = useRef(false);
   const guest = useDialog();
+  function showGuest(event: React.MouseEvent<HTMLButtonElement>) {
+    // タップでも見出しにフォーカスを移す。キーボード起動時は枠も残す。
+    guest.ref.current?.toggleAttribute("data-pointer", event.detail > 0);
+    guest.show(event.currentTarget);
+  }
   const { ask, confirmation } = useConfirmation();
   const mobile = useSyncExternalStore(subscribe, () => narrow.matches);
   const [state, dispatch] = useReducer(reduce, undefined, initial);
@@ -108,7 +113,7 @@ export function App() {
           checkout={checkout}
           opener={openCheckout}
           resume={resumeCheckout}
-          showGuest={guest.show}
+          showGuest={showGuest}
           state={state}
           summary={info}
           send={send}
@@ -126,7 +131,7 @@ export function App() {
         <button
           id="preview"
           disabled={!total}
-          onClick={(e) => guest.show(e.currentTarget)}
+          onClick={showGuest}
         >
           <Eye />
           明細を見せる
