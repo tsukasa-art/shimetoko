@@ -34,11 +34,29 @@ In an early prototype, enlarging the text pushed the last **0** in **¥9,400** o
 
 [Text scaling notes in Japanese](docs/pocket/article/draft.md) · [Layout CSS](src/styles/reflow.css)
 
-## Implementation
+## What changes when two people pay together?
 
-- [Pure TypeScript functions](src/domain/register.ts) handle discounts, sales and cancellations. Each payment checks the order revision. Undoing an edit cannot remove a completed sale.
-- [React](src/ui/Ticket.tsx) retains the cash amount for the same order as [CSS](src/styles/reflow.css) adapts to larger text and screen rotation.
-- Vite builds a static site. The [reader](src/ui/Reader.tsx) loads zxing-wasm on the first scan.
+The first customer's **¥9,400** plus **¥1,000** for the second customer's shampoo comes to **¥10,400**. The orders stay separate. Only the set of people paying changes.
+
+![React sends the checkout action. TypeScript updates the payment scope and calculates ¥10,400 for both the checkout screen and the customer receipt.](docs/diagrams/architecture.en.svg)
+
+[The React UI](src/ui/App.tsx) manages orders with `useReducer`. In the [checkout logic](src/domain/register.ts), `reduce` updates who pays and `summary` calculates each customer's discounts before adding the bills. One customer's hair color service never discounts someone else's haircut.
+
+## Why Undo cannot erase a sale
+
+If you add one shampoo too many for the next customer, Undo should remove just that extra bottle. Each completed sale leaves a marker in the edit history. Undo stops at that marker.
+
+![Undo reverses edits. Pay records the sale and Next advances to another order. Correct and CancelSale reverse the last sale and restore its order.](docs/diagrams/checkout.en.svg)
+
+- **Still on the receipt screen?** [会計を取り消して修正](src/ui/Ticket.tsx) reverses the last sale and restores the order.
+- **Already serving the next customer?** Undo any later edits. The button changes to [前の会計を取消](src/ui/App.tsx). Check the customer and amount before confirming the reversal.
+
+Editing the order changes its `revision`. A payment request for an older revision is rejected even if the total returns to the same amount. Once a sale is recorded, `done` blocks a second tap. [Read the checkout and reversal tests](src/domain/register.test.ts)
+
+## On a phone
+
+- [The checkout screen](src/ui/Ticket.tsx) retains the cash amount for the same order as [CSS](src/styles/reflow.css) adapts to larger text and screen rotation.
+- The [barcode reader](src/ui/Reader.tsx) loads zxing-wasm on the first scan.
 
 ## Run locally
 
