@@ -2,7 +2,9 @@
 
 [日本語](README.md) · [Development notes](docs/development.md) · [Design history in Japanese](docs/README.md) · [Earlier Salon Register demo](legacy/README.en.md)
 
-I started by building a register for my mother's hair salon. Two moments shaped this checkout demo. A customer wants to see how a discount changed the bill. The person at the register needs to correct a tap without entering the whole order again. Both can use the same phone.
+At my mother’s hair salon, she entered each price into a calculator and typed the total into the register. After seeing how easy it was to mistype an amount, I built a prototype in about a week. She could select services and products to calculate the total.
+
+Shimetoko is a demo based on the checkout app used at her salon. On one phone, you can show a customer how a discount affected the bill or correct one person’s order while keeping a shared bill together.
 
 <p>
   <img src="docs/screenshots/order.png" width="32%" alt="A haircut and hair coloring total ¥9,400">
