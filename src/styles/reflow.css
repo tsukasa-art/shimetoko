@@ -342,10 +342,63 @@ body {
 }
 
 :root {
-  font-size: max(100%, var(--system-body, 0px));
+  --reading-size: 100%;
+  font-size: max(var(--reading-size), var(--system-body, 0px));
 }
 :root.large {
-  font-size: max(125%, var(--system-body, 0px) + 4px);
+  font-size: max(1.25 * var(--reading-size), var(--system-body, 0px) + 4px);
+}
+
+/* 縦長のタブレット。注文一覧と明細を同じ幅で上下に並べる。 */
+@media (min-width: 640px) and (max-width: 960px) and (min-height: 760px) {
+  :root {
+    --reading-size: max(100%, min(2.5vw, 1.9svh, 22px));
+  }
+  @container register (min-width: 24rem) {
+    header {
+      padding-block: 1rem 0.7rem;
+    }
+    #people button,
+    #add,
+    #list {
+      min-height: 2.8rem;
+    }
+    #catalog .choice > button:first-child {
+      min-height: clamp(3.75rem, 7.8dvh, 5rem);
+    }
+    #selection {
+      padding-block: 0.55rem 0.4rem;
+    }
+    #selection > .between {
+      padding-bottom: 0.35rem;
+      border-bottom: 1px solid var(--rule);
+    }
+    #chosen {
+      /* 標準の施術2件が文字拡大後も同時に見える高さ。 */
+      max-height: max(7rem, 23dvh);
+    }
+    #chosen .picked {
+      min-height: 3.4rem;
+    }
+    #chosen .picked + .picked {
+      border-top: 1px solid var(--line);
+    }
+    footer,
+    .large footer {
+      padding-top: 0.75rem;
+      border-top-color: var(--rule);
+    }
+    #checkout {
+      width: min(92%, 32rem);
+    }
+  }
+  /* 最大文字では会計欄を固定せず、明細の後に続ける。 */
+  @container register (width < 24rem) {
+    footer,
+    .large footer {
+      position: static;
+    }
+  }
 }
 
 /* 「お客様」を途中で分割せず、番号の前で折り返す。 */

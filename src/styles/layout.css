@@ -215,7 +215,7 @@ header {
   header,
   main,
   footer {
-    width: min(100%, 640px);
+    width: 100%;
     margin: 0 auto;
   }
   header {

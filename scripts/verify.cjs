@@ -166,7 +166,7 @@ async function verify(engine) {
     await tap('[data-yen="10000"]');
     for (const [width, height] of [
       [430, 932], [430, 760], [932, 430], [844, 320],
-      [1024, 768], [393, 852],
+      [820, 1180], [1180, 820], [768, 1024], [1024, 768], [393, 852],
     ]) {
       await page.setViewportSize({ width, height });
       await page.locator(width > 960 ? "#host #cash" : "#checkout[open] #cash").waitFor();
@@ -239,6 +239,9 @@ async function verify(engine) {
       [382, 580, true],
       [382, 580, "safari"],
       [393, 852, false],
+      [768, 1024, true],
+      [960, 844, true],
+      [820, 1180, false],
     ]) {
       await page.setViewportSize({ width, height });
       await reset();
@@ -248,6 +251,18 @@ async function verify(engine) {
         });
       }
       if (large) await tap("#scale");
+      if (width >= 640) {
+        const menu = await box("nav");
+        for (const part of ["header", "#selection", "footer"]) {
+          const bounds = await box(part);
+          assert.equal(bounds.x, menu.x, part);
+          assert.equal(bounds.width, menu.width, part);
+        }
+        await tap("#preview");
+        await check("#due", "¥9,400");
+        await visibleIn("#detail", "#guest");
+        await tap("#back");
+      }
       await check("#who", "明細 2件");
       const lines = await page.locator("#preview").evaluate((button) => {
         const text = document.createRange();
@@ -271,6 +286,21 @@ async function verify(engine) {
       await page.fill("#query", "該当しない商品");
       assert.match(await page.innerText("#results"), /見つかりません/);
       assert((await box("#results")).width > 100);
+    }
+    // OS相当の最大文字とアプリの拡大を併用しても、長い明細を覆わない。
+    for (const [width, height] of [[768, 1024], [960, 844]]) {
+      await page.setViewportSize({ width, height });
+      await reset();
+      await page.addStyleTag({ content: ":root { --system-body: 53px !important; }" });
+      await tap("#scale");
+      await tap("nav button:last-child");
+      await tap(plus(12));
+      await tap(plus(13));
+      const chosen = await box("#chosen");
+      const footer = await box("footer");
+      assert(chosen.y + chosen.height <= footer.y + 1);
+      await visibleIn(".picked:last-child", "#chosen");
+      assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     }
     // 別カテゴリのまま、下の明細だけで数量を訂正する。
     const increase = '[data-increase="12"]';

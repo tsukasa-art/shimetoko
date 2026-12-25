@@ -137,6 +137,24 @@
 #detail section + section {
   border-top: 1px solid var(--line);
 }
+/* お客様と端末の距離があるときも、合計と各行を読み取りやすくする。 */
+@media (min-width: 640px) and (min-height: 760px) {
+  #guest {
+    width: min(92%, 720px);
+  }
+  #guest .paper {
+    padding: 2.1rem 8% 1.8rem;
+  }
+  #guest #due {
+    font-size: min(4rem, 11vw);
+  }
+  #detail .line {
+    margin-block: 0.9em;
+  }
+  #detail .line:has(+ .reason) {
+    margin-bottom: 0.2em;
+  }
+}
 @media (max-height: 680px) {
   #guest .crest {
     display: none;
