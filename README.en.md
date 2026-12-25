@@ -12,7 +12,7 @@ Shimetoko is a demo based on the checkout app used at her salon. On one phone, y
   <img src="docs/screenshots/payment.png" width="32%" alt="Cash payment of ¥10,000 with ¥600 in change">
 </p>
 
-**Run this version locally.** The [live demo](https://salon-register-demo.pages.dev/) still runs the earlier version. This Japanese-language demo uses sample orders, runs independently of the salon and takes no real payments. Reloading resets orders and sales history.
+**[Try the salon demo](https://shimetoko.tsukasa-art.com/)** · No sign-in required. This Japanese-language demo uses sample orders, runs independently of the salon and takes no real payments. Reloading resets orders and sales history.
 
 ## Run locally
 
