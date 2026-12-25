@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 96">
+<title>しめとこ。</title>
+<g fill="none" stroke="#005952" stroke-width="15" stroke-linecap="round" stroke-linejoin="round">
+<path d="M20 19C18 35 11 58 21 71C33 86 55 79 64 57"/>
+<path d="M95 22C99 44 110 62 123 69M143 14C138 43 114 79 98 77C79 75 91 32 132 32C166 32 168 72 139 79" stroke-width="13"/>
+<path d="M195 18Q197 30 203 37M236 27C207 33 181 49 187 65C192 81 217 82 240 74"/>
+<path d="M280 26Q300 19 319 26M276 56C277 76 300 85 323 71"/>
+</g>
+<circle cx="358" cy="71" r="12" fill="none" stroke="#c65a32" stroke-width="10"/>
+</svg>

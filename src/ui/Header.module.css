@@ -1,0 +1,29 @@
+.scale,
+.history {
+  margin-left: auto;
+}
+.history {
+  color: var(--pine);
+  padding-inline: 0.5em;
+}
+.records details {
+  border-top: 1px solid var(--rule);
+  padding-block: 0.5em;
+}
+.records summary {
+  cursor: pointer;
+  padding-block: 0.6em;
+  font-weight: 600;
+}
+.history + .scale {
+  margin-left: 0;
+}
+@media (max-width: 480px) {
+  .history {
+    padding-inline: 0;
+    font-size: 0.9rem;
+  }
+  .history + .scale span {
+    display: none;
+  }
+}

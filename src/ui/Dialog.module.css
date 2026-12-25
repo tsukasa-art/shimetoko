@@ -1,0 +1,36 @@
+/* 削除と会計取消では、戻る操作を先に置く。 */
+.confirmation {
+  width: min(92%, 26rem);
+  border-radius: var(--radius);
+  padding-block: 1.2rem;
+  overflow-wrap: anywhere;
+}
+.confirmation h2 {
+  font: 700 1.2rem/1.5 "Hiragino Sans", system-ui, sans-serif;
+  letter-spacing: 0;
+}
+.actions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+  gap: 0.6rem;
+}
+.actions button {
+  padding: 0.65em 0.4em;
+  border-radius: var(--radius);
+  background: var(--key);
+  color: var(--ink);
+}
+.actions [data-accept] {
+  background: var(--gold);
+  color: white;
+}
+@media (hover: hover) {
+  .actions button:enabled:hover {
+    background: var(--customer);
+    color: white;
+  }
+}
+.actions button:enabled:active {
+  background: var(--customer);
+  color: white;
+}

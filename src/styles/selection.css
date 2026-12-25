@@ -1,0 +1,165 @@
+/* 1列表示のときだけメニューの下に選択明細を置く。 */
+#selection {
+  display: none;
+}
+@media (max-width: 960px) {
+  #selection {
+    display: block;
+    flex: none;
+    padding: min(0.35rem, var(--room)) 4% 0;
+    border-top: 1px solid var(--rule);
+    background: var(--paper);
+  }
+  #who {
+    font-size: 1.08rem;
+    letter-spacing: 0.04em;
+  }
+  #chosen {
+    overflow: auto;
+    max-height: clamp(max(96px, 5.5rem), 43dvh - 10rem, 23dvh);
+    scrollbar-width: thin;
+  }
+  .picked {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-weight: var(--weight);
+    min-height: min(3rem, 46px + var(--room));
+    font-size: 1rem;
+  }
+  .picked b {
+    font: 600 1.1rem var(--num);
+    white-space: nowrap;
+  }
+  .picked small {
+    display: block;
+    color: var(--gold);
+    font-size: 0.83rem;
+  }
+  .picked [data-reduce] {
+    font-size: 1.42rem;
+    color: var(--pine);
+    flex: none;
+  }
+  .picked [data-target] {
+    text-decoration: underline;
+    text-underline-offset: 0.3em;
+  }
+  .picked [data-target]:disabled {
+    text-decoration: none;
+    color: var(--ink);
+  }
+  #chosen p {
+    margin: 0.45em 0 0.85em;
+    color: var(--muted);
+  }
+}
+@media (max-width: 380px) {
+  .large #who {
+    font-size: 0.97rem;
+  }
+}
+@media (max-width: 960px) {
+  .picked > div {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .picked b {
+    margin-left: auto;
+  }
+}
+#chosen button[data-reduce] {
+  border-radius: 50%;
+  color: var(--pine);
+}
+#chosen .picked b {
+  font-variant-numeric: tabular-nums;
+}
+#selection #undo {
+  min-width: 44px;
+}
+@media (max-width: 960px) {
+  #chosen {
+    scrollbar-color: var(--scrollbar) transparent;
+  }
+  #selection:has(#chosen p) #who {
+    font-size: 1rem;
+  }
+}
+#clear-selection,
+#clear-bill {
+  flex: none;
+  padding-inline: 0.35em;
+  color: #893e27;
+  font-size: 0.9rem;
+  text-decoration: none;
+  margin: 0;
+}
+#clear-selection:disabled,
+#clear-bill:disabled {
+  color: var(--muted);
+  opacity: 0.7;
+}
+#clear-selection:enabled:active,
+#clear-bill:enabled:active {
+  background: var(--danger-tint);
+}
+#selection > .between {
+  column-gap: 0.4rem;
+}
+#selection #who {
+  margin-right: auto;
+}
+@media (max-width: 400px) {
+  .large #selection > .between {
+    column-gap: 0.2rem;
+  }
+  .large #selection #undo {
+    font-size: 0.82rem;
+  }
+}
+#who,
+.head h2 {
+  font-weight: 650;
+  letter-spacing: 0;
+}
+
+@media (max-width: 960px) {
+  #chosen .picked-product {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 44px minmax(2.3em, auto) 44px;
+    gap: 0;
+    padding-block: 0.2rem;
+  }
+  .picked-product b {
+    display: block;
+  }
+  .picked-product .quantity {
+    text-align: center;
+    font: 650 1.08rem var(--num);
+    font-variant-numeric: tabular-nums;
+  }
+  #chosen .picked-product button {
+    min-height: 46px;
+    color: var(--pine);
+    font: 600 1.3rem var(--num);
+    border-radius: var(--radius);
+    background: var(--tint);
+  }
+  #chosen .picked-product button:active {
+    color: white;
+    background: var(--customer);
+  }
+}
+@container orders (width < 16rem) {
+  #chosen .picked-product {
+    grid-template-columns: minmax(44px, 1fr) auto minmax(44px, 1fr);
+    column-gap: 0.45em;
+  }
+  .picked-product > div {
+    grid-column: 1 / -1;
+  }
+  #chosen .picked-product button {
+    font-size: min(1.3rem, 12cqi);
+  }
+}

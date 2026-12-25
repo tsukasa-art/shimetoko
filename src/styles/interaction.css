@@ -1,0 +1,17 @@
+@keyframes reveal-sheet {
+  from {
+    transform: translateY(8px);
+  }
+  to {
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  button:active .mark {
+    transform: scale(0.9);
+  }
+  dialog[open]:not(#guest),
+  #guest[open] .paper {
+    animation: reveal-sheet 160ms ease-out;
+  }
+}

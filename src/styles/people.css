@@ -1,0 +1,258 @@
+#people {
+  gap: 4px;
+}
+#people button,
+#add {
+  min-height: 50px;
+  padding: 0 1.4em;
+}
+#people button {
+  color: var(--muted);
+}
+#people [aria-pressed="true"] {
+  font-weight: 750;
+}
+#add {
+  color: var(--pine);
+  padding: 0 0.4em;
+}
+@media (max-width: 960px) {
+  #people button {
+    padding: 0 0.95em;
+    min-height: 46px;
+  }
+  #add {
+    min-height: 46px;
+  }
+}
+@media (max-width: 365px) {
+  .large #add span {
+    display: none;
+  }
+  .large #add {
+    min-width: 46px;
+  }
+}
+/* 3名からは現在の方と前後の切替を表示する。 */
+.index {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  align-items: center;
+  max-width: 24rem;
+  container-type: inline-size;
+}
+.index > button {
+  font: 400 1.8rem/1 Arial;
+  min-width: 44px;
+}
+.index > button:disabled {
+  opacity: 0.45;
+}
+.bar {
+  gap: 0.35rem;
+  justify-content: space-between;
+}
+#people {
+  min-width: 0;
+  flex-wrap: nowrap;
+  flex: 1;
+}
+#people.compact [aria-pressed="false"] {
+  display: none;
+}
+#people button {
+  flex: 1;
+  white-space: nowrap;
+  min-width: 44px;
+  padding-inline: 0.1em;
+}
+@container (max-width:11rem) {
+  #people button {
+    font-size: 0.85rem;
+  }
+}
+@container (max-width:9.2rem) {
+  #people button {
+    font-size: 0.8rem;
+  }
+}
+#list {
+  margin-left: auto;
+}
+#list span {
+  font: 600 0.88em var(--num);
+  padding: 0.18em 0.45em;
+  border-radius: 1em;
+}
+#list,
+#add {
+  flex: none;
+  min-width: 46px;
+  font-size: 0.95rem;
+}
+#list {
+  color: var(--pine);
+  min-height: 44px;
+}
+.entry,
+.find-row,
+#scan {
+  display: flex;
+  align-items: center;
+  gap: 0.55em;
+}
+#people button:has(+ #remove-current) {
+  border-top-right-radius: 0;
+}
+#people #remove-current {
+  flex: 0 0 44px;
+  margin-left: -4px;
+  border-top-color: #ab733b;
+  font:
+    400 1.4rem/1 Arial,
+    sans-serif;
+}
+#people #remove-current:hover {
+  color: var(--danger);
+}
+@container (max-width: 14rem) {
+  #people [data-person] {
+    font-size: min(1rem, 4.5cqw + 6px);
+  }
+  #people.compact [data-person] {
+    white-space: normal;
+    line-height: 1.15;
+    word-break: keep-all;
+    font-size: min(1rem, 7cqw);
+  }
+}
+@media (max-width: 365px) {
+  #list span {
+    display: none;
+  }
+}
+[data-remove] {
+  min-width: 48px;
+  text-decoration: underline;
+  text-underline-offset: 0.23em;
+}
+.entry {
+  border-bottom: 1px solid var(--line);
+  padding: 0.25rem 0;
+}
+[data-switch] {
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+  text-align: left;
+  flex: 1;
+  padding: 0.65rem;
+  flex-wrap: wrap;
+  border-radius: 6px;
+}
+[data-switch] b {
+  margin-left: auto;
+}
+[data-switch][aria-pressed="true"] {
+  background: #e9f0ea;
+}
+[data-switch][aria-pressed="true"]:before {
+  content: "✓";
+  color: var(--pine);
+}
+@media (max-width: 480px) {
+  #list,
+  #add {
+    font-size: 0.9rem;
+  }
+  .bar {
+    gap: 0.3em;
+  }
+  #add {
+    padding-inline: 0.2em;
+  }
+}
+@media (max-width: 360px) {
+  #add span {
+    display: none;
+  }
+  #add {
+    font-size: 1.15rem;
+  }
+}
+
+[data-remove] {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+[data-remove]:enabled:hover {
+  color: #963d23;
+}
+@media (max-width: 420px) {
+  .large #add span {
+    display: none;
+  }
+  .large #add {
+    min-width: 44px;
+    font-size: 1.1rem;
+  }
+  .large #people button {
+    padding: 0;
+  }
+}
+#people #remove-current:active {
+  background: var(--danger-tint);
+}
+.bar {
+  align-items: center;
+}
+#people button,
+#people #remove-current {
+  border: 0;
+  background: none;
+  border-radius: 0;
+}
+#people [aria-pressed="true"],
+#people #remove-current {
+  background: var(--customer);
+  color: white;
+}
+#people [aria-pressed="true"] {
+  border-radius: var(--radius) 0 0 var(--radius);
+}
+#people #remove-current {
+  border-radius: 0 var(--radius) var(--radius) 0;
+}
+@media (min-width: 961px) {
+  .bar {
+    margin-block: 1.25rem;
+  }
+}
+@media (max-width: 960px) {
+  .bar {
+    margin: 0 4% min(0.75rem, 4px + var(--room));
+    flex: none;
+  }
+  .bar,
+  .book,
+  nav,
+  #selection {
+    background: var(--page);
+  }
+}
+#people button#remove-current:hover {
+  color: var(--danger);
+  background: var(--danger-tint);
+}
+#people [aria-pressed="false"],
+#scope [aria-pressed="false"] {
+  color: var(--muted);
+}
+#people button,
+nav button,
+#scope button,
+.action,
+#catalog button {
+  transition: none;
+}

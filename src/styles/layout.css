@@ -1,0 +1,365 @@
+body {
+  min-height: 100svh;
+  background: var(--page);
+  isolation: isolate;
+  padding-bottom: 4rem;
+}
+footer,
+#close,
+#scope b,
+#people b {
+  display: none;
+}
+header,
+main {
+  width: min(92%, 1190px);
+  margin: auto;
+}
+header {
+  padding: clamp(18px, 3vh, 38px) 0;
+}
+h1 {
+  min-width: 0;
+}
+#scale {
+  font-size: 0.95rem;
+}
+#scale span {
+  font: 700 1.3rem var(--serif);
+  margin-right: 0.35rem;
+  border-bottom: 1px solid;
+}
+main {
+  display: grid;
+  grid-template-columns: minmax(0, 1.42fr) minmax(395px, 1fr);
+  gap: clamp(28px, 4vw, 66px);
+  align-items: start;
+}
+.book,
+.ticket {
+  background: var(--page);
+}
+.book {
+  padding: 1rem clamp(1rem, 2.3vw, 2rem) 0.65rem;
+}
+@media (max-width: 960px) {
+  body {
+    padding-bottom: calc(7.5rem + env(safe-area-inset-bottom));
+  }
+  html {
+    scroll-padding-bottom: 8rem;
+  }
+  .book {
+    border-radius: 0;
+  }
+  #host {
+    display: none;
+  }
+
+  footer {
+    left: 0;
+    right: 0;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--page);
+    border-top: 1px solid transparent;
+  }
+  footer strong {
+    display: block;
+    font-size: 1.55rem;
+  }
+  #preview {
+    margin-left: auto;
+  }
+  #open {
+    width: auto;
+    padding-inline: 1.05em;
+  }
+}
+@media (max-width: 420px) {
+  .large h1 {
+    font-size: 1.2rem;
+  }
+  .large footer {
+    flex-wrap: wrap;
+    gap: 0.3em;
+  }
+  .large footer div {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .large #open,
+  .large #preview {
+    flex: 1;
+  }
+  .large #open {
+    padding-inline: 0;
+    min-height: 2.7em;
+  }
+  .large #preview {
+    flex-direction: row;
+  }
+}
+@media (max-width: 365px) {
+  header {
+    flex-wrap: wrap;
+  }
+  #open {
+    padding-inline: 0.55rem;
+  }
+  #preview {
+    font-size: 0.8rem;
+  }
+  .large #scale {
+    font-size: 0.8rem;
+  }
+}
+/* PCでは左右の高さを揃え、会計操作をスクロール領域の外に保つ。 */
+@media (min-width: 961px) and (min-height: 690px) {
+  body {
+    display: flex;
+    flex-direction: column;
+    height: 100dvh;
+    padding-bottom: clamp(12px, 2.5dvh, 32px);
+  }
+  header {
+    flex: none;
+    margin-block: 0;
+    padding-block: clamp(8px, calc(6dvh - 32px), 32px);
+  }
+  main {
+    margin-block: 0;
+    align-items: stretch;
+    flex: 1 0 auto;
+    max-height: 960px;
+  }
+  .desk,
+  .book,
+  #host,
+  .ticket {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .book,
+  .ticket {
+    flex: 1;
+  }
+}
+@media (min-width: 961px) and (min-height: 690px) and (max-height: 849px) {
+  body {
+    padding-bottom: 12px;
+  }
+  header {
+    padding-block: 8px;
+  }
+  .book {
+    padding-block: 0.65rem 0.4rem;
+  }
+}
+
+@media (min-width: 961px) and (min-height: 690px) and (max-height: 989px) {
+  .large header {
+    padding-block: 8px;
+  }
+}
+@media (min-width: 961px) and (min-height: 690px) and (max-height: 829px) {
+  .large body {
+    height: auto;
+  }
+  .large main {
+    max-height: none;
+    align-items: start;
+  }
+}
+
+header {
+  gap: 0.65rem;
+  border-bottom: 1px solid var(--rule);
+}
+@media (min-width: 961px) {
+  .desk[inert] {
+    opacity: 0.5;
+    filter: grayscale(0.7);
+  }
+  main {
+    gap: 0;
+    grid-template-columns: minmax(0, 1.35fr) minmax(415px, 1fr);
+  }
+  .book,
+  .desk {
+    padding: 0;
+  }
+  .desk {
+    padding-right: 3vw;
+  }
+  #host {
+    border-left: 1px solid var(--rule);
+  }
+  #host .ticket {
+    padding-right: 0;
+  }
+}
+@media (max-width: 960px) {
+  body {
+    /* Safariのバーで高さが変わっても、余白を連続的に調整する。 */
+    --room: max(0px, 7dvh - 41px);
+    padding: 0;
+    height: auto;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+  }
+  header,
+  main,
+  footer {
+    width: min(100%, 640px);
+    margin: 0 auto;
+  }
+  header {
+    flex: none;
+    padding: min(0.52rem, var(--room)) 4%;
+    gap: 0.3rem;
+    border: none;
+  }
+  main,
+  .desk,
+  .book {
+    display: flex;
+    flex-direction: column;
+    flex: 1 0 auto;
+    width: 100%;
+    min-height: 0;
+    height: auto;
+  }
+  .book {
+    padding: 0;
+  }
+  footer,
+  .large footer {
+    position: sticky;
+    bottom: 0;
+    display: grid;
+    grid-template-columns: 1fr 1.24fr;
+    padding: min(0.6rem, 4px + var(--room)) 4%
+      calc(min(0.85rem, 6px + var(--room)) + env(safe-area-inset-bottom));
+    gap: min(0.6rem, 4px + var(--room)) 0.7rem;
+    box-shadow: none;
+    flex: none;
+  }
+  footer .amount,
+  .large footer .amount {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    grid-column: 1/-1;
+    gap: 0.4rem;
+  }
+  #count {
+    font-size: 1rem;
+    font-weight: 600;
+  }
+  #count:after {
+    content: "　合計（税込）";
+    font-size: 0.85em;
+    font-weight: 500;
+  }
+
+  #open,
+  #preview,
+  .large #open,
+  .large #preview {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0;
+    min-height: min(3.38rem, 50px + var(--room));
+    border-radius: var(--radius);
+    font-size: 1rem;
+  }
+  #preview svg {
+    width: 1.18rem;
+  }
+}
+@media (max-width: 380px) {
+  .large header {
+    flex-wrap: nowrap;
+  }
+  .large #preview,
+  .large #open {
+    font-size: 0.9rem;
+  }
+  .large #preview svg {
+    display: none;
+  }
+  .large #count {
+    font-size: 0.82rem;
+  }
+}
+@media (max-width: 960px) {
+  #preview {
+    margin: 0;
+  }
+}
+#preview {
+  box-shadow: none;
+  background: var(--key);
+  color: var(--ink);
+  border-color: transparent;
+}
+#preview:enabled,
+#list span {
+  color: var(--pine);
+  background: var(--key);
+}
+#preview:disabled {
+  color: var(--muted);
+}
+#preview:enabled:active {
+  background: var(--tint);
+}
+.head h2,
+#who {
+  font-family: "Hiragino Sans", system-ui, sans-serif;
+}
+h1 {
+  font-size: 1.65rem;
+}
+#scale {
+  white-space: nowrap;
+  color: var(--pine);
+}
+@media (max-width: 960px) {
+  h1,
+  .large h1 {
+    font-size: clamp(1.08rem, 5vw, 1.45rem);
+    white-space: nowrap;
+  }
+  #scale,
+  .large #scale {
+    font-size: clamp(14px, 3.8vw, 17px);
+  }
+}
+@media (max-width: 365px) {
+  #scale span {
+    display: none;
+  }
+  h1,
+  .large h1 {
+    font-size: 17px;
+  }
+}
+#mobileTotal,
+#total,
+#value,
+#due {
+  letter-spacing: -0.015em;
+  font-weight: 700;
+}
+#count::after {
+  color: var(--muted);
+}

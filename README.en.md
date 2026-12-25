@@ -1,78 +1,49 @@
-# Salon POS Workflow Demo
+# しめとこ。 · SHIMETOKO
 
-[日本語](README.md)
+[日本語](README.md) · [Development notes in Japanese](docs/development.md) · [Earlier Salon Register demo](legacy/README.en.md)
 
-A public browser demo that covers the workflow of a small hair salon, from
-customer intake and checkout to daily closing reports.
+I started by building a register for my mother's hair salon. Two moments shaped this checkout demo. A customer wants to see how a discount changed the bill. The person at the register needs to correct a tap without entering the whole order again. Both can use the same phone.
 
-The demo is separated from any operational system. It uses no backend or real
-customer information and runs entirely with sample menu data, IndexedDB, and
-localStorage. The mobile-first interface is designed for phones, tablets, and
-desktop screens used at a counter.
+<p>
+  <img src="docs/screenshots/order.png" width="32%" alt="A haircut and hair coloring total ¥9,400">
+  <img src="docs/screenshots/bill.png" width="32%" alt="Customer view showing the haircut discounted from ¥4,800 to ¥2,800">
+  <img src="docs/screenshots/payment.png" width="32%" alt="Cash payment of ¥10,000 with ¥600 in change">
+</p>
 
-**[Open the live demo →](https://salon-register-demo.pages.dev/)**
-
-## Workflow covered
-
-1. **Customer intake** — add multiple customers and manage services separately.
-2. **Menu and product selection** — apply services, retail products, prices, and discounts.
-3. **Checkout** — choose individual or combined checkout and calculate change.
-4. **History** — store receipts in IndexedDB and review the previous week.
-5. **Daily closing** — calculate sales, average spend, top products, and peak hours.
-6. **Data management** — back up and restore receipt history as JSON.
-
-## Implementation highlights
-
-| Area | Implementation |
-|---|---|
-| UI | Vite and vanilla JavaScript, split into feature modules under `src/modules/` |
-| Typed data layer | TypeScript models for receipts, menu items, products, and categories |
-| Local persistence | IndexedDB for receipts; localStorage for settings and products |
-| Responsive design | Mobile-first layout with tablet and desktop breakpoints |
-| Keyboard support | Shortcuts for checkout, closing dialogs, search focus, and amount entry |
-| Offline support | Web App Manifest and a Service Worker registered in production builds |
-
-### Public-demo boundary
-
-- The login screen demonstrates the flow but does not perform server authentication.
-- Menu items and products come from sample JSON committed to this repository.
-- Receipt history and settings remain in the current browser and are not sent to a server.
-- Role management, server synchronization, payment-terminal integration, and audit logging are out of scope.
-
-## Main features
-
-- Multiple customers with individual or combined checkout
-- Configurable service prices and discounts
-- Product creation, price updates, and deletion
-- Theme presets and custom themes
-- JSON backup and restore for IndexedDB receipt history
-- Daily reports, top products, peak hours, and weekly history
-
-## Technology
-
-| Area | Technology |
-|---|---|
-| Build | Vite |
-| Frontend | Vanilla JavaScript and TypeScript |
-| Styling | SCSS and Tailwind CSS |
-| Data | IndexedDB, localStorage, and JSON |
-| Hosting | Cloudflare Pages |
-
-See [MODULE_STRUCTURE.md](MODULE_STRUCTURE.md) for the source layout.
+**Run this version locally.** The [live demo](https://salon-register-demo.pages.dev/) still runs the earlier version. This Japanese-language demo uses sample orders, runs independently of the salon and takes no real payments. Reloading resets orders and sales history.
 
 ## Run locally
 
-```bash
-pnpm install
-pnpm run dev
+Use Node.js 24 and npm from the repository root. Open the URL printed by Vite. No account or environment variables are required.
+
+```sh
+npm ci
+npm run dev
 ```
 
-Open `/login.html` at the local URL printed by Vite.
+## Try a checkout
 
-## Build
+1. Select **明細を見せる** to show the customer how the haircut discount brings the total to **¥9,400**. Tap **レジへ戻る** to return.
+2. Open **お会計** on mobile. Choose **2名まとめて** to include the second customer's shampoo for a total of **¥10,400**. Switch back to **この方だけ** to keep the two orders separate.
+3. Choose **10,000円**, check the **¥600** change and confirm. Select **会計を取り消して修正** to reopen the order with its items intact.
 
-```bash
-pnpm run build
+To try the barcode reader, select **商品 → 読取 → サンプル画像で試す**. Images stay in the browser.
+
+## Implementation
+
+- [Pure TypeScript functions](src/domain/register.ts) handle discounts, sales and cancellations. Each payment checks the order revision. Undoing an edit cannot remove a completed sale.
+- [React](src/ui/Ticket.tsx) retains the cash amount for the same order as [CSS](src/styles/reflow.css) adapts to larger text and screen rotation.
+- Vite builds a static site. The [reader](src/ui/Reader.tsx) loads zxing-wasm on the first scan.
+
+## Verify
+
+```sh
+npm test
+npm run build
+npx playwright install chromium webkit
+npm run verify
 ```
 
-The static build is written to `dist/`.
+[Unit tests](src/domain/register.test.ts) cover totals and order transitions. [Browser tests](scripts/verify.cjs) exercise checkout, text scaling and viewport changes. See the [development notes](docs/development.md) for timing measurements and iPhone checks.
+
+The [legacy app](legacy/) includes a sign-in screen and persistent browser storage. Deploy only the root build output in `dist/`.

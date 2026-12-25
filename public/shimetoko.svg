@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <title>しめとこ。</title>
+  <rect width="256" height="256" fill="#fffdf9"/>
+  <path d="M20 19C18 35 11 58 21 71C33 86 55 79 64 57" transform="translate(14 13) scale(2.24)" fill="none" stroke="#005952" stroke-width="15" stroke-linecap="round"/>
+  <circle cx="200" cy="185" r="20" fill="none" stroke="#c65a32" stroke-width="14"/>
+</svg>

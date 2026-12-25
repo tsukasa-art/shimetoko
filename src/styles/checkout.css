@@ -1,0 +1,376 @@
+.ticket {
+  padding: 1.55rem clamp(1.25rem, 2.3vw, 2.25rem) 1.1rem;
+}
+.head {
+  margin-bottom: 1rem;
+}
+#scope,
+#quick {
+  display: grid;
+  gap: 0.45rem;
+}
+#scope {
+  grid-template-columns: 1fr 1fr;
+  padding: 4px;
+}
+#scope button {
+  color: var(--muted);
+}
+#scope [aria-pressed="true"]:before {
+  content: "✓ ";
+  font-weight: bold;
+}
+#bill {
+  margin-block: 1rem;
+}
+.sub,
+.reason {
+  color: var(--gold);
+  font-size: 0.97rem;
+  font-weight: 600;
+}
+.sub button {
+  margin-right: auto;
+  min-width: 46px;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+  color: var(--pine);
+}
+.line {
+  font-size: 1.09rem;
+  margin: 0.42em 0;
+  align-items: baseline;
+}
+.line b {
+  font-weight: 600;
+}
+.line b,
+.sub b {
+  font-family: var(--num);
+  white-space: nowrap;
+}
+.summary {
+  padding: 0.75rem 1rem;
+  flex-wrap: wrap;
+}
+.total {
+  display: block;
+  font-size: 0.94rem;
+}
+.total strong {
+  display: block;
+}
+#show {
+  gap: 0.4em;
+  color: var(--pine);
+  text-decoration: underline;
+  text-underline-offset: 0.35em;
+}
+#pay {
+  margin-top: 1.3rem;
+  container-type: inline-size;
+}
+.payment-entry {
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+.field {
+  border: 1px solid #93a89b;
+  background: white;
+  width: 67%;
+  padding: 0.2em 0.2em 0.2em 0.8em;
+  gap: 0.3em;
+}
+#cash {
+  width: 100%;
+  border: 0;
+  padding: 0;
+  outline: none;
+  text-align: right;
+  font: 600 1.45rem var(--num);
+  background: none;
+}
+#cash::placeholder {
+  font: 400 1rem system-ui;
+  color: #65756e;
+}
+#clear-cash {
+  flex: none;
+  width: 44px;
+  min-height: 44px;
+  display: grid;
+  place-items: center;
+}
+#clear-cash:disabled {
+  visibility: hidden;
+}
+#clear-cash span {
+  background: #526861;
+  border-radius: 50%;
+  color: white;
+  width: 23px;
+  height: 23px;
+  font: 400 21px/22px Arial;
+}
+#quick {
+  grid-template-columns: 1.1fr 1fr 1.2fr;
+  margin: 0.65rem 0;
+}
+#quick button {
+  border: 1px solid var(--rule);
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+@container (max-width:16rem) {
+  #quick button {
+    font-size: 0.88rem;
+  }
+  .payment-entry {
+    display: block;
+  }
+  .field {
+    width: 100%;
+    margin-top: 0.3em;
+  }
+}
+#balance,
+#done .between {
+  font-size: 1.15rem;
+  font-weight: 600;
+  padding: 0.65em 0 1em;
+  flex-wrap: wrap;
+}
+#balance strong,
+#done strong {
+  font-size: 1.92rem;
+}
+.short {
+  color: #983e25;
+}
+.action {
+  width: 100%;
+  background: var(--pine);
+  color: white;
+  font-size: 1.1rem;
+  min-height: 3.25em;
+  padding: 0.4em;
+}
+.action:disabled {
+  background: #dfe6e0;
+  color: #50615a;
+}
+#done h2 {
+  font-size: 1.4rem;
+  margin-block: 1rem;
+}
+#correct {
+  display: block;
+  margin: 0 auto 0.75rem;
+  text-decoration: underline;
+}
+.fine {
+  text-align: center;
+  margin-top: 0.9rem;
+}
+@media (hover: hover) {
+  .action:enabled:hover {
+    background: #0d3e36;
+    color: white;
+  }
+}
+@media (max-width: 960px) {
+  .ticket {
+    padding: 0.5rem 5% 1.2rem;
+  }
+  .head {
+    margin-bottom: 0.45rem;
+  }
+  .head h2 {
+    font-size: 1.4rem;
+  }
+  #close {
+    display: block;
+    order: -1;
+    min-width: 50px;
+  }
+  .summary {
+    padding: 0.6rem 0.8rem;
+  }
+  .total strong {
+    font-size: 2rem;
+  }
+  #pay {
+    margin-top: 0.9rem;
+  }
+}
+@media (max-width: 420px) {
+  .large .summary {
+    padding: 0.6rem;
+  }
+  .large #show {
+    font-size: 0.9rem;
+  }
+}
+.action:enabled:active,
+#back:active {
+  background: #103b34;
+  color: white;
+}
+.reason {
+  line-break: strict;
+  text-wrap: balance;
+}
+.line b {
+  margin-left: auto;
+}
+@media (max-width: 380px) {
+  .large #scope button {
+    font-size: 0.9rem;
+  }
+}
+@media (min-width: 961px) and (min-height: 690px) {
+  #balance {
+    min-height: 3.8em;
+  }
+}
+@media (min-width: 961px) and (min-height: 690px) and (max-height: 849px) {
+  .ticket {
+    padding-block: 0.8rem 0.65rem;
+  }
+  .head {
+    margin-bottom: 0.45rem;
+  }
+  #bill {
+    margin-block: 0.6rem;
+    min-height: 7.5rem;
+  }
+  .summary {
+    padding-block: 0.4rem;
+  }
+  .total strong {
+    font-size: 2.05rem;
+  }
+  #pay {
+    margin-top: 0.7rem;
+  }
+  #quick {
+    margin: 0.5rem 0;
+  }
+  #balance,
+  #done .between {
+    padding: 0.35rem 0 0.7rem;
+    min-height: 3rem;
+  }
+  .fine {
+    margin-top: 0.5rem;
+  }
+}
+
+@media (min-width: 961px) and (min-height: 690px) and (max-height: 989px) {
+  .large .ticket {
+    padding-block: 0.8rem 0.65rem;
+  }
+  .large .head {
+    margin-bottom: 0.45rem;
+  }
+  .large #bill {
+    margin-block: 0.6rem;
+    min-height: 7.5rem;
+  }
+  .large .summary {
+    padding-block: 0.4rem;
+  }
+  .large .total strong {
+    font-size: 2.05rem;
+  }
+  .large #pay {
+    margin-top: 0.7rem;
+  }
+  .large #quick {
+    margin: 0.5rem 0;
+  }
+  .large #balance,
+  .large #done .between {
+    padding: 0.35rem 0 0.7rem;
+    min-height: 3rem;
+  }
+  .large .fine {
+    margin-top: 0.5rem;
+  }
+}
+.action,
+.summary,
+#scope,
+#scope button,
+#query,
+.field,
+#quick button {
+  border-radius: var(--radius);
+}
+@media (min-width: 961px) {
+  #bill {
+    margin-right: 0;
+  }
+}
+#bill p:has(#clear-bill),
+#selection > .between,
+#chosen .picked:has(#clear-selection),
+#bill .sub:has(#clear-bill) {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+#bill p #clear-bill {
+  margin-left: auto;
+}
+:is(#open, #confirm):disabled {
+  background: var(--disabled);
+  color: var(--disabled-ink);
+  border-color: transparent;
+}
+#bill .sub {
+  color: var(--customer);
+}
+#quick button:enabled {
+  background: var(--tint);
+  color: var(--pine);
+  border-color: var(--pine);
+}
+#quick button:disabled {
+  background: var(--disabled);
+  color: var(--disabled-ink);
+}
+#scope {
+  background: var(--key);
+}
+#scope [aria-pressed="true"] {
+  background: var(--pine);
+  color: white;
+}
+.summary {
+  background: var(--paper);
+  color: var(--ink);
+}
+:is(#open, #confirm):enabled {
+  color: white;
+  background: var(--pine);
+}
+:is(#open, #confirm):enabled:active {
+  background: var(--customer);
+}
+#quick button:enabled:active {
+  color: white;
+  background: var(--pine);
+}
+#cash {
+  min-height: 44px;
+}
+#quick button {
+  transition: none;
+}
+#quick button[aria-current="true"]:enabled {
+  background: var(--customer);
+  color: white;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}

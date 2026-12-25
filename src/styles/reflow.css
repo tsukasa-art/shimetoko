@@ -1,0 +1,454 @@
+button.jump {
+  display: none;
+}
+/* 文字の大きさに対して使える幅を判定する。 */
+body {
+  container: register / inline-size;
+}
+.desk {
+  container: orders / inline-size;
+}
+.ticket {
+  container: receipt / inline-size;
+}
+#mobileTotal,
+#total,
+#due,
+#value,
+#returned,
+#given {
+  white-space: nowrap;
+  max-width: 100%;
+}
+#mobileTotal {
+  margin-left: auto;
+  flex: none;
+}
+#count::after {
+  white-space: nowrap;
+}
+#detail .line,
+#bill .line,
+.sub,
+#done .between,
+.picked {
+  flex-wrap: wrap;
+}
+.line b,
+.sub b,
+#value {
+  margin-left: auto;
+}
+@media (max-width: 960px) {
+  footer .amount {
+    flex-wrap: wrap;
+  }
+  #count {
+    white-space: nowrap;
+  }
+  #mobileTotal {
+    font-size: 2.12rem;
+  }
+  header,
+  .large header {
+    flex-wrap: wrap;
+  }
+}
+@container register (max-width: 23.5rem) {
+  #count::after {
+    display: block;
+    content: "合計（税込）";
+  }
+}
+@container register (max-width: 21rem) {
+  #preview svg {
+    display: none;
+  }
+  #mobileTotal {
+    font-size: 1.7rem;
+  }
+  #guest .paper {
+    padding-inline: 4%;
+    margin-inline: 2%;
+  }
+  #guest #due {
+    font-size: 2rem;
+  }
+  #guest .crest {
+    font-size: 1.1rem;
+  }
+  .panel {
+    padding-inline: 4%;
+  }
+  .panel .between,
+  .entry {
+    flex-wrap: wrap;
+    position: static;
+  }
+  .entry [data-switch] {
+    padding: 0.25em;
+  }
+}
+@container orders (width < 16rem) {
+  .bar {
+    flex-wrap: wrap;
+  }
+  .index {
+    flex-basis: 100%;
+    max-width: none;
+  }
+  #people [data-person] {
+    white-space: normal;
+    font-size: 1rem;
+  }
+  nav {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 4em), 1fr));
+  }
+  #catalog .choice:not(.product-row) > button:first-child {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.1em;
+  }
+  .choice .mark {
+    grid-area: 1/2/3/3;
+  }
+  .choice .price {
+    margin-left: 0;
+  }
+  .why {
+    display: block;
+    margin: 0;
+  }
+  #catalog .product-row {
+    grid-template-columns: 1fr auto 2.3em auto;
+  }
+  #catalog .product-row > button:first-child {
+    grid-template-rows: auto auto minmax(46px, auto);
+  }
+  .product-row .name,
+  .product-row .price {
+    grid-column: 1/-1;
+  }
+  .product-row .minus {
+    grid-area: 1/2;
+    align-self: end;
+    min-height: max(46px, 1.8rem);
+    margin-bottom: 0.38rem;
+  }
+  .product-row .mark {
+    grid-area: 3/4;
+  }
+  .product-row .units {
+    grid-area: 3/3;
+  }
+  .product-row .mark,
+  .product-row .minus {
+    width: 1.8rem;
+    min-width: 44px;
+  }
+  #people {
+    align-items: stretch;
+  }
+  .find-row {
+    flex-wrap: wrap;
+  }
+  #query {
+    flex-basis: 100%;
+  }
+  #scan {
+    margin-left: auto;
+  }
+  .tools {
+    flex-wrap: wrap;
+  }
+}
+@container register (width < 16rem) {
+  #scale,
+  .large #scale {
+    font-size: 0.9rem;
+  }
+  #scale span {
+    display: none;
+  }
+  h1,
+  .large h1 {
+    font-size: 1rem;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  #catalog,
+  #chosen {
+    height: auto;
+    min-height: 0;
+    max-height: none;
+    overflow: visible;
+    flex: none;
+  }
+  footer,
+  .large footer {
+    position: static;
+    grid-template-columns: 100%;
+  }
+  #preview,
+  #open,
+  .large #preview,
+  .large #open {
+    font-size: 1rem;
+  }
+  #selection #who {
+    font-size: 1rem;
+  }
+  #selection #undo {
+    font-size: 0.92rem;
+  }
+  #guest .crest {
+    flex-wrap: wrap;
+    font-size: 0.95rem;
+  }
+  #mobileTotal,
+  #guest #due {
+    font-size: min(1.7rem, 16cqi);
+  }
+  button.jump {
+    display: block;
+    margin-left: auto;
+    color: var(--pine);
+  }
+  #guest #back {
+    position: static;
+  }
+  .entry [data-switch] {
+    flex-basis: 100%;
+  }
+  [data-remove] {
+    margin-left: auto;
+  }
+  #guest #detail .line {
+    gap: 0;
+  }
+  #guest .paper {
+    margin-inline: 0;
+  }
+}
+@container receipt (max-width: 16rem) {
+  .head,
+  .total {
+    flex-wrap: wrap;
+  }
+  .summary {
+    padding: 0.4em;
+  }
+  .total {
+    width: 100%;
+  }
+  #total {
+    font-size: 1.45rem;
+  }
+  #quick,
+  #scope {
+    grid-template-columns: 1fr;
+  }
+  .field {
+    width: 100%;
+    padding-left: 0.2em;
+    gap: 0.1em;
+  }
+  #cash {
+    font-size: 1.1rem;
+  }
+  .line,
+  .sub {
+    column-gap: 0.3em;
+  }
+}
+
+.cash-options {
+  display: grid;
+}
+.cash-options > * {
+  grid-area: 1 / 1;
+}
+#finish-input {
+  display: none;
+}
+@media (max-width: 960px) {
+  /* Safariのキーボード上のURL表示と重なる確定操作は、入力終了後に見せる。 */
+  #pay:has(#cash:focus, #finish-input:focus) #confirm,
+  #pay:has(#cash:focus, #finish-input:focus) + .fine {
+    visibility: hidden;
+  }
+  #clear-bill span {
+    display: none;
+  }
+  /* 候補と入力終了を同じ行に重ね、お釣りの位置を保つ。空欄なら候補を使える。 */
+  #pay:has(#cash:focus:not(:placeholder-shown), #finish-input:focus) #quick {
+    visibility: hidden;
+  }
+  #pay:has(#cash:focus:not(:placeholder-shown), #finish-input:focus) #finish-input {
+    display: block;
+    place-self: center end;
+    padding-inline: 0.6rem;
+    background: var(--key);
+    color: var(--pine);
+  }
+}
+#balance #value {
+  font-size: min(1.92rem, 12cqi);
+}
+@media (prefers-contrast: more) {
+  :root {
+    --rule: #687673;
+    --line: #687673;
+    --muted: #263735;
+  }
+  #catalog .mark,
+  #preview,
+  #quick button:enabled {
+    outline: 2px solid currentColor;
+    outline-offset: -2px;
+  }
+}
+
+/* 検索欄で高さが不足する場合、下の明細に重ねず会計まで縦に送れるようにする。 */
+@media (max-width: 960px) and (max-height: 680px) {
+  body:has(#finder:not([hidden])) footer {
+    position: static;
+  }
+  #catalog,
+  #chosen {
+    overscroll-behavior-y: auto;
+  }
+}
+@container orders (width < 8rem) {
+  #catalog .product-row {
+    grid-template-columns: 0 1fr 1.5em 1fr;
+  }
+  .product-row .mark,
+  .product-row .minus {
+    width: min(1.8rem, 26cqi);
+  }
+}
+@container receipt (width < 10rem) {
+  #total, #done #returned, #given {
+    font-size: 13cqi;
+  }
+  #cash {
+    font-size: 10cqi;
+  }
+}
+#clear-bill {
+  max-width: 100%;
+}
+
+:root {
+  font-size: max(100%, var(--system-body, 0px));
+}
+:root.large {
+  font-size: max(125%, var(--system-body, 0px) + 4px);
+}
+
+/* 「お客様」を途中で分割せず、番号の前で折り返す。 */
+@container orders (width < 16rem) {
+  #people [data-person],
+  #people.compact [data-person] {
+    word-break: keep-all;
+    font-size: min(1rem, 11cqi);
+    line-height: 1.25;
+  }
+  #people #remove-current,
+  .index > button {
+    font-size: min(1.4rem, 40px);
+  }
+  #list,
+  #add {
+    font-size: min(0.95rem, 10cqi);
+  }
+  #list {
+    margin-left: 0;
+  }
+}
+@container register (width < 16rem) {
+  h1,
+  .large h1 {
+    font-size: min(1rem, 10cqi);
+  }
+}
+
+/* 横向きや低いウィンドウでは明細と会計欄を同じ流れに置く。 */
+@media (max-width: 960px) and (max-height: 510px) {
+  footer,
+  .large footer {
+    position: static;
+  }
+  @container register (min-width: 38rem) {
+    footer,
+    .large footer {
+      grid-template-columns: minmax(0, 1fr) auto auto;
+      padding-inline: 3%;
+    }
+    footer .amount,
+    .large footer .amount {
+      grid-column: auto;
+    }
+    #preview,
+    #open,
+    .large #preview,
+    .large #open {
+      padding-inline: 1em;
+    }
+    #count::after {
+      content: none;
+    }
+  }
+}
+
+/* 会計の操作は縮めず、長い内訳だけをスクロールする。
+   横向きや極端な文字拡大では全体を縦に読める通常配置を使う。 */
+@media (min-height: 620px) {
+  #checkout {
+    background: var(--page);
+  }
+  #checkout .ticket {
+    display: flex;
+    flex-direction: column;
+    max-height: 100dvh;
+    padding-block: 6px 10px;
+  }
+  #checkout .ticket > * {
+    flex: none;
+  }
+  @container receipt (width > 16rem) {
+    #checkout .head {
+      margin-bottom: 4px;
+    }
+    #checkout #bill {
+      flex: 0 1 auto;
+      min-height: 5rem;
+      overflow-y: auto;
+      margin-block: 6px;
+      scrollbar-width: thin;
+      background: var(--scroll-shadow);
+      background-repeat: no-repeat;
+    }
+    #checkout #bill :focus-visible {
+      outline-offset: -3px;
+    }
+    #checkout .summary {
+      padding: 6px 8px;
+      gap: 4px;
+    }
+    #checkout #pay,
+    #checkout .fine {
+      margin-top: 8px;
+    }
+    #checkout #quick {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+      margin-block: 8px;
+    }
+    #checkout #balance {
+      padding-block: 4px 8px;
+    }
+  }
+}

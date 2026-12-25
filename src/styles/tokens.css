@@ -1,0 +1,32 @@
+:root {
+  /* 上下に続きがあるときだけ、端に薄い影を出す。 */
+  --scroll-shadow:
+    linear-gradient(var(--page) 35%, transparent) top / 100% 32px local,
+    linear-gradient(transparent, var(--page) 65%) bottom / 100% 32px local,
+    linear-gradient(#274e401c, transparent) top / 100% 12px scroll,
+    linear-gradient(transparent, #274e401c) bottom / 100% 12px scroll;
+
+  --page: #fffdf9;
+  --ink: #172f33;
+  --pine: #00665e;
+  --muted: #505b5b;
+  --gold: #87451f;
+  --tint: #d7f0e9;
+  --rule: #c7cdc5;
+  --line: #dee1d9;
+  --weight: 500;
+  --radius: 2px;
+  --num: system-ui, "Helvetica Neue", sans-serif;
+  --key: #e7ecea;
+  --customer: #164c51;
+  --category: #ffdfbd;
+  --paper: #f5efe6;
+  --copper: #a9572a;
+  --disabled: #eeefec;
+  --disabled-ink: #596360;
+  --danger: #913e29;
+  --danger-tint: #f5e3d9;
+  --pressed: #c6e5dd;
+  --scrollbar: #73978a;
+  --serif: "Hiragino Mincho ProN", "Yu Mincho", serif;
+}

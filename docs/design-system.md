@@ -130,7 +130,7 @@ cp "$hp/images/site/cases/salon-wide.webp" "$hp/fonts/josefin-sans-600-ascii.wof
 
 - 合計は32px相当、お釣り・不足額は22px相当、明細は16px相当を起点にremで指定。金額の桁を揃える。ボタンの高さは原則44 CSS px以上。固定高で文字を切らない。
 - [見本のCSS](ui/style.css) の共通変数を出発点にする。背景は `--canvas` と `--paper`、文字は `--text` と `--muted`、選択と確定は `--action` と `--tint`。不足・エラーは `--danger`、キーボードの現在位置は `--focus`。テーマに関係なく用途を保つ。
-- 既存の [テーマ設定](../src/modules/theme.js) は読込時に変換する。primaryGreen → action、lightGreen → accent、softGreen → rule、paleGreen → tint、textDark → text。施術4色はカテゴリの印に限定。既存キーを保持し、文字とのコントラストが不足する組合せは表示上だけ代替色を使う。色変更で状態の意味を変えない。
+- 既存の [テーマ設定](../legacy/src/modules/theme.js) は読込時に変換する。primaryGreen → action、lightGreen → accent、softGreen → rule、paleGreen → tint、textDark → text。施術4色はカテゴリの印に限定。既存キーを保持し、文字とのコントラストが不足する組合せは表示上だけ代替色を使う。色変更で状態の意味を変えない。
 - 新UIは共通変数とベースを通常のCSSに、部品内の見た目をCSS Modulesに置く。旧SCSSとは別の入口で比較し、移行完了までは既存のTailwind設定やSCSSを維持する。新しいユーティリティ体系や公開パッケージは作らない。
 - 支払い欄は同じDOMをPCでは明細の横、スマホでは明細の下に置く。狭い幅では対象と合計を確認したまま入力できるかを検証。長い商品名を折り返し、金額を省略しない。大きな金額で横並びが難しければ縦に積む。
 

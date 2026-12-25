@@ -1,0 +1,154 @@
+/* お客様には支払額を先に見せ、長い明細だけをスクロールさせる。 */
+#guest {
+  text-align: center;
+  color: var(--ink);
+  width: 550px;
+  scroll-padding-bottom: 4rem;
+}
+.paper {
+  position: relative;
+  margin: 1rem 1rem 0.65rem;
+  padding: 1.7rem 7% 1.45rem;
+  background: var(--page);
+  border-top: 4px solid var(--category);
+}
+.crest {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.45rem;
+}
+#title {
+  margin: 1.35rem 0 0.35rem;
+  font-size: 1.18rem;
+  letter-spacing: 0.12em;
+}
+.sum {
+  justify-content: center;
+  align-items: baseline;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+.sum span {
+  font-size: 0.93rem;
+  color: var(--muted);
+}
+.sum strong {
+  font-size: clamp(2.55rem, 12vw, 3.65rem);
+  font-weight: 700;
+}
+#detail {
+  position: relative;
+  text-align: left;
+  margin: 1.25rem 0;
+  border-block: 1px solid var(--rule);
+  padding-block: 1rem;
+}
+#detail .line {
+  font-size: 1.22rem;
+  font-weight: 500;
+}
+#detail .line span {
+  line-break: strict;
+  overflow-wrap: anywhere;
+}
+#detail .reason {
+  font-size: 1rem;
+}
+#detail .sub {
+  font-size: 1rem;
+}
+.paper p {
+  font: 600 1rem/1.7 var(--serif);
+  text-wrap: balance;
+}
+#back {
+  position: sticky;
+  bottom: 0;
+  width: 100%;
+  color: white;
+  padding: 0.5rem 0 calc(0.7rem + env(safe-area-inset-bottom));
+  font-size: 1rem;
+}
+#back span {
+  font: 1.5em/1 Arial;
+  vertical-align: -0.05em;
+}
+@media (hover: hover) {
+  #back:hover {
+    color: #ffe4b9;
+  }
+}
+@media (max-width: 960px) {
+  .paper {
+    margin: 0.6rem 0.6rem 0.65rem;
+    padding: 1.35rem 6% 1.1rem;
+  }
+}
+#detail .line,
+#bill .line {
+  flex-wrap: wrap;
+  column-gap: 0.5rem;
+  row-gap: 0.1rem;
+}
+@media (max-width: 380px) {
+  .large #detail .line {
+    font-size: 1.06rem;
+  }
+  .large .paper p {
+    font-size: 0.9rem;
+  }
+  .large .paper {
+    padding-inline: 5%;
+  }
+  .large #detail {
+    margin-block: 1rem;
+  }
+}
+#guest,
+#guest::backdrop,
+#back {
+  background: var(--customer);
+}
+#guest #title {
+  font-family: var(--serif);
+  font-weight: 600;
+}
+#guest #due {
+  color: var(--customer);
+}
+#detail .line {
+  gap: 0.75rem;
+  margin-block: 0.65em;
+}
+#detail .line b {
+  font-weight: 650;
+}
+#detail .reason {
+  color: var(--gold);
+  font-weight: 500;
+}
+#detail .sub {
+  color: var(--pine);
+}
+#detail section + section {
+  border-top: 1px solid var(--line);
+}
+@media (max-height: 680px) {
+  #guest .crest {
+    display: none;
+  }
+  #guest .paper {
+    padding-block: 0.65rem;
+  }
+  #guest #title {
+    margin-block: 0 0.2rem;
+  }
+  #guest #detail {
+    margin-block: 0.6rem;
+    padding-block: 0.45rem;
+  }
+  #detail .line {
+    margin-block: 0.35em;
+  }
+}
